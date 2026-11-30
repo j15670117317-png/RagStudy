@@ -1,0 +1,854 @@
+{
+  "experiment_id": "rerank=1_diversity=0_judge=1",
+  "ragas_version_target": "0.4.3",
+  "ranking_strategy": "similarity_score_desc",
+  "final_top_k": 3,
+  "summary": {
+    "total_executed_cases": 10,
+    "rerank_applied_cases": 9,
+    "vector_id_recall@10": 0.95,
+    "vector_id_precision@10": 0.15,
+    "title_id_recall@5": 0.95,
+    "title_id_precision@5": 0.3,
+    "merged_candidate_id_recall": 0.95,
+    "final_id_recall@3": 0.85,
+    "final_id_precision@3": 0.4333333333333333,
+    "document_id_recall@3": 0.9,
+    "final_hit_rate@3": 1.0,
+    "final_mrr@3": 0.7166666666666667,
+    "final_ndcg@3": 0.709969820424357,
+    "vector_only_hits_total": 0,
+    "title_only_hits_total": 0,
+    "overlap_hits_total": 15,
+    "context_relevance_mean": 1.0,
+    "answer_relevancy_score": 0.7564735364361576,
+    "faithfulness_score": 0.9233333333333335,
+    "latency_ms_mean": 6081.443112506531,
+    "latency_ms_p50": 5847.874979488552,
+    "latency_ms_p95": 9224.966820963888,
+    "latency_ms_max": 10945.181708026212
+  },
+  "cases": [
+    {
+      "query_id": "p03",
+      "category": "precise",
+      "query": "手机文件移到外置存储卡、插数据线连电脑当 U 盘，分别怎么操作？",
+      "annotation_status": "已复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 0.5,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.38685280723454163
+      },
+      "document": {
+        "id_based_context_precision": 0.5,
+        "id_based_context_recall": 0.5,
+        "retrieved_document_ids": [
+          "0428",
+          "0153"
+        ]
+      },
+      "final_top_similarity_score": 0.9984654188156128,
+      "latency_ms": 7122.481958998833,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.8401740834324337,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0099_000",
+          "0428_001",
+          "0153_000",
+          "0428_002",
+          "0428_000",
+          "0106_002",
+          "0199_000",
+          "0281_000",
+          "0106_001",
+          "0430_005"
+        ],
+        "title_chunk_ids": [
+          "0099_000",
+          "0153_000",
+          "0428_001",
+          "0428_002",
+          "0428_000"
+        ],
+        "merged_chunk_ids": [
+          "0099_000",
+          "0428_001",
+          "0153_000",
+          "0428_002",
+          "0428_000",
+          "0106_002",
+          "0199_000",
+          "0281_000",
+          "0106_001",
+          "0430_005"
+        ],
+        "final_chunk_ids": [
+          "0428_001",
+          "0153_000",
+          "0428_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": [
+        "0099_000"
+      ]
+    },
+    {
+      "query_id": "f04",
+      "category": "symptom",
+      "query": "电池不耐用了",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 0.5
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 0.5
+      },
+      "fusion": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 0.5,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 0.5
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 0.5,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.2128453970090281
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 0.5,
+        "retrieved_document_ids": [
+          "0420"
+        ]
+      },
+      "final_top_similarity_score": 0.3900727331638336,
+      "latency_ms": 4673.171125003137,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.7,
+      "answer_relevancy_score": 0.48435389356700576,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0420_002",
+          "0420_001",
+          "0386_000",
+          "0456_000",
+          "0002_000",
+          "0442_000",
+          "0412_000",
+          "0420_000",
+          "0430_000",
+          "0423_000"
+        ],
+        "title_chunk_ids": [
+          "0386_000",
+          "0420_002",
+          "0420_001",
+          "0420_000",
+          "0412_000"
+        ],
+        "merged_chunk_ids": [
+          "0420_002",
+          "0420_001",
+          "0386_000",
+          "0456_000",
+          "0002_000",
+          "0442_000",
+          "0412_000",
+          "0420_000",
+          "0430_000",
+          "0423_000"
+        ],
+        "final_chunk_ids": [
+          "0420_002",
+          "0420_001",
+          "0420_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": [
+        "0381_000"
+      ]
+    },
+    {
+      "query_id": "f13",
+      "category": "symptom",
+      "query": "电脑经常死机",
+      "annotation_status": "已复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.6934264036172708
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0384"
+        ]
+      },
+      "final_top_similarity_score": 0.9790038466453552,
+      "latency_ms": 5975.656499969773,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.8,
+      "answer_relevancy_score": 0.7359662835479418,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0384_001",
+          "0384_000",
+          "0384_002",
+          "0384_003",
+          "0693_001",
+          "0440_002",
+          "0440_001",
+          "0055_003",
+          "0693_003",
+          "0383_000"
+        ],
+        "title_chunk_ids": [
+          "0384_001",
+          "0384_003",
+          "0384_002",
+          "0384_000",
+          "0383_000"
+        ],
+        "merged_chunk_ids": [
+          "0384_001",
+          "0384_000",
+          "0384_002",
+          "0384_003",
+          "0693_001",
+          "0440_002",
+          "0440_001",
+          "0055_003",
+          "0693_003",
+          "0383_000"
+        ],
+        "final_chunk_ids": [
+          "0384_000",
+          "0384_001",
+          "0384_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "d02",
+      "category": "detail",
+      "query": "什么是DNS？它在网络通讯中起什么作用？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.09090909090909091,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0054"
+        ]
+      },
+      "final_top_similarity_score": 0.9948609471321106,
+      "latency_ms": 4035.6358329881914,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.7319434074313528,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0561_000",
+          "0210_000",
+          "0208_000",
+          "0055_000",
+          "0366_000",
+          "0346_000"
+        ],
+        "title_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0180_000"
+        ],
+        "merged_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0561_000",
+          "0210_000",
+          "0208_000",
+          "0055_000",
+          "0366_000",
+          "0346_000",
+          "0180_000"
+        ],
+        "final_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_001"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "d03",
+      "category": "detail",
+      "query": "ADSL宽带经常掉线，为什么手机不能放在Modem旁边？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0055"
+        ]
+      },
+      "final_top_similarity_score": 0.99906986951828,
+      "latency_ms": 5839.010083989706,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.784489032960035,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000",
+          "0055_003",
+          "0644_000",
+          "0057_000",
+          "0445_002",
+          "0451_001",
+          "0451_002",
+          "0002_000"
+        ],
+        "title_chunk_ids": [
+          "0055_002",
+          "0055_001",
+          "0055_000",
+          "0055_003",
+          "0644_000"
+        ],
+        "merged_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000",
+          "0055_003",
+          "0644_000",
+          "0057_000",
+          "0445_002",
+          "0451_001",
+          "0451_002",
+          "0002_000"
+        ],
+        "final_chunk_ids": [
+          "0055_001",
+          "0055_000",
+          "0055_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "d17",
+      "category": "detail",
+      "query": "两台电脑共享访问，Windows XP下对计算机名和工作组有什么要求？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0284"
+        ]
+      },
+      "final_top_similarity_score": 0.9970391988754272,
+      "latency_ms": 5856.739874987397,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.953381959608404,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0284_001",
+          "0284_005",
+          "0284_002",
+          "0284_003",
+          "0284_004",
+          "0284_000",
+          "0350_002",
+          "0347_000",
+          "0348_000",
+          "0350_001"
+        ],
+        "title_chunk_ids": [
+          "0284_001",
+          "0284_005",
+          "0284_003",
+          "0284_002",
+          "0284_000"
+        ],
+        "merged_chunk_ids": [
+          "0284_001",
+          "0284_005",
+          "0284_002",
+          "0284_003",
+          "0284_004",
+          "0284_000",
+          "0350_002",
+          "0347_000",
+          "0348_000",
+          "0350_001"
+        ],
+        "final_chunk_ids": [
+          "0284_001",
+          "0284_003",
+          "0284_005"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "d18",
+      "category": "detail",
+      "query": "Windows 8/8.1如何进入高级启动选项（开机时按住什么键点重启）？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 0.3333333333333333,
+        "ndcg@3": 0.5
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0319"
+        ]
+      },
+      "final_top_similarity_score": 0.7801271195418196,
+      "latency_ms": 10945.181708026212,
+      "rerank_applied": false,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.8333333333333334,
+      "answer_relevancy_score": 0.545024048204256,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0319_001",
+          "0319_004",
+          "0319_002",
+          "0319_000",
+          "0319_003",
+          "0334_000",
+          "0073_001",
+          "0084_001",
+          "0395_002",
+          "0084_002"
+        ],
+        "title_chunk_ids": [
+          "0319_001",
+          "0319_004",
+          "0319_002",
+          "0319_000",
+          "0319_003"
+        ],
+        "merged_chunk_ids": [
+          "0319_001",
+          "0319_004",
+          "0319_002",
+          "0319_000",
+          "0319_003",
+          "0334_000",
+          "0073_001",
+          "0084_001",
+          "0395_002",
+          "0084_002"
+        ],
+        "final_chunk_ids": [
+          "0319_001",
+          "0319_004",
+          "0319_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "c09",
+      "category": "cross_document",
+      "query": "怎么给分区或U盘分配盘符？XP下U盘插上没盘符怎么解决？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0586",
+          "0231"
+        ]
+      },
+      "final_top_similarity_score": 0.9947662353515625,
+      "latency_ms": 4927.5246250326745,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.7540877506625353,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001",
+          "0985_002",
+          "0985_000",
+          "0275_001",
+          "0006_002",
+          "0238_001"
+        ],
+        "title_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001"
+        ],
+        "merged_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001",
+          "0985_002",
+          "0985_000",
+          "0275_001",
+          "0006_002",
+          "0238_001"
+        ],
+        "final_chunk_ids": [
+          "0586_000",
+          "0231_001",
+          "0231_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "c12",
+      "category": "cross_document",
+      "query": "笔记本的前置麦克风和后置麦克风分别怎么启用？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0389",
+          "0379"
+        ]
+      },
+      "final_top_similarity_score": 0.9974232912063599,
+      "latency_ms": 5019.920375023503,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.9,
+      "answer_relevancy_score": 0.79021865243545,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0379_000",
+          "0389_001",
+          "0389_000",
+          "0391_000",
+          "0372_000",
+          "0409_001",
+          "0409_002",
+          "0409_000",
+          "0409_003",
+          "0399_000"
+        ],
+        "title_chunk_ids": [
+          "0389_001",
+          "0379_000",
+          "0389_000",
+          "0391_000",
+          "0409_002"
+        ],
+        "merged_chunk_ids": [
+          "0379_000",
+          "0389_001",
+          "0389_000",
+          "0391_000",
+          "0372_000",
+          "0409_001",
+          "0409_002",
+          "0409_000",
+          "0409_003",
+          "0399_000"
+        ],
+        "final_chunk_ids": [
+          "0389_001",
+          "0379_000",
+          "0389_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "h10",
+      "category": "hard",
+      "query": "Windows XP 开机蓝屏，报 0x0000008e 错误怎么解决？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 0.5,
+        "hit_rate@3": 1,
+        "mrr@3": 0.3333333333333333,
+        "ndcg@3": 0.3065735963827292
+      },
+      "document": {
+        "id_based_context_precision": 0.5,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0073",
+          "0074"
+        ]
+      },
+      "final_top_similarity_score": 0.9961828589439392,
+      "latency_ms": 6419.1090410458855,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 1.0,
+      "answer_relevancy_score": 0.9450962525121608,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0073_000",
+          "0074_001",
+          "0074_000",
+          "0073_002",
+          "0693_003",
+          "0693_002",
+          "0073_001",
+          "0319_001",
+          "0781_001",
+          "0070_000"
+        ],
+        "title_chunk_ids": [
+          "0073_000",
+          "0074_001",
+          "0073_001",
+          "0073_002",
+          "0074_000"
+        ],
+        "merged_chunk_ids": [
+          "0073_000",
+          "0074_001",
+          "0074_000",
+          "0073_002",
+          "0693_003",
+          "0693_002",
+          "0073_001",
+          "0319_001",
+          "0781_001",
+          "0070_000"
+        ],
+        "final_chunk_ids": [
+          "0073_000",
+          "0074_001",
+          "0073_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": [
+        "0073_001"
+      ]
+    }
+  ]
+}

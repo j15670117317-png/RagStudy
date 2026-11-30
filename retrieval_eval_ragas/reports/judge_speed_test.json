@@ -1,0 +1,117 @@
+{
+  "experiment_id": "rerank=1_diversity=1_judge=1",
+  "ragas_version_target": "0.4.3",
+  "ranking_strategy": "similarity_score_desc",
+  "final_top_k": 3,
+  "summary": {
+    "total_executed_cases": 1,
+    "rerank_applied_cases": 1,
+    "vector_id_recall@10": 1.0,
+    "vector_id_precision@10": 0.1,
+    "title_id_recall@5": 1.0,
+    "title_id_precision@5": 0.2,
+    "merged_candidate_id_recall": 1.0,
+    "final_id_recall@3": 1.0,
+    "final_id_precision@3": 0.3333333333333333,
+    "document_id_recall@3": 1.0,
+    "final_hit_rate@3": 1.0,
+    "final_mrr@3": 1.0,
+    "final_ndcg@3": 1.0,
+    "vector_only_hits_total": 0,
+    "title_only_hits_total": 0,
+    "overlap_hits_total": 1,
+    "context_relevance_mean": 1.0,
+    "answer_relevancy_score": 0.759874551145299,
+    "faithfulness_score": 0.75,
+    "latency_ms_mean": 16235.387500026263,
+    "latency_ms_p50": 16235.387500026263,
+    "latency_ms_p95": 16235.387500026263,
+    "latency_ms_max": 16235.387500026263
+  },
+  "cases": [
+    {
+      "query_id": "d02",
+      "category": "detail",
+      "query": "什么是DNS？它在网络通讯中起什么作用？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.1,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.09090909090909091,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 1,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0054",
+          "0561",
+          "0210"
+        ]
+      },
+      "final_top_similarity_score": 0.9948410391807556,
+      "latency_ms": 16235.387500026263,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.75,
+      "answer_relevancy_score": 0.759874551145299,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0561_000",
+          "0210_000",
+          "0208_000",
+          "0055_000",
+          "0366_000",
+          "0346_000"
+        ],
+        "title_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0180_000"
+        ],
+        "merged_chunk_ids": [
+          "0054_003",
+          "0054_002",
+          "0054_000",
+          "0054_001",
+          "0561_000",
+          "0210_000",
+          "0208_000",
+          "0055_000",
+          "0366_000",
+          "0346_000",
+          "0180_000"
+        ],
+        "final_chunk_ids": [
+          "0054_003",
+          "0561_000",
+          "0210_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    }
+  ]
+}

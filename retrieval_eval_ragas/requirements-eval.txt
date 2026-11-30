@@ -1,0 +1,5 @@
+# Retrieval evaluation dependencies
+# Pin the version because the ID-based metrics currently use the SingleTurnMetric API.
+ragas==0.4.3
+pytest>=8.0
+pytest-asyncio>=0.24

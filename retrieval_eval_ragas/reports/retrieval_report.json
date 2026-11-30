@@ -1,0 +1,28 @@
+{
+  "experiment_id": "rerank=1_diversity=1_judge=0",
+  "ragas_version_target": "0.4.3",
+  "ranking_strategy": "similarity_score_desc",
+  "final_top_k": 3,
+  "summary": {
+    "total_executed_cases": 0,
+    "rerank_applied_cases": 0,
+    "vector_id_recall@10": null,
+    "vector_id_precision@10": null,
+    "title_id_recall@5": null,
+    "title_id_precision@5": null,
+    "merged_candidate_id_recall": null,
+    "final_id_recall@3": null,
+    "final_id_precision@3": null,
+    "document_id_recall@3": null,
+    "final_hit_rate@3": null,
+    "final_mrr@3": null,
+    "final_ndcg@3": null,
+    "vector_only_hits_total": 0,
+    "title_only_hits_total": 0,
+    "overlap_hits_total": 0,
+    "context_relevance_mean": null,
+    "answer_relevancy_score": null,
+    "faithfulness_score": null
+  },
+  "cases": []
+}

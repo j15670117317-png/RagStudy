@@ -1,0 +1,232 @@
+[
+  {
+    "k": 2,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8203144619263663,
+    "chunk_ids": [
+      "0428_001",
+      "0153_000"
+    ],
+    "answer_preview": "\n\n1. **将手机文件移动至外置存储卡**  \n   - 通过数据线将手机与电脑连接。  \n   - 在手机主界面顶部向下滑动，打开状态栏。  \n   - 点击“USB计算机连接”选项。  \n   - 选择“打开USB存储设备”。  \n ",
+    "query_id": "p03",
+    "category": "precise",
+    "latency_s": 291.2
+  },
+  {
+    "k": 3,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8240341782245856,
+    "chunk_ids": [
+      "0428_001",
+      "0153_000",
+      "0428_002"
+    ],
+    "answer_preview": "\n\n1. **将手机文件移动至外置存储卡**  \n   - 通过数据线连接手机与电脑。  \n   - 在手机主页顶部下拉状态栏，点击“USB计算机连接”。  \n   - 选择“打开USB存储设备”。  \n   - 电脑端会显示两个可移动磁盘",
+    "query_id": "p03",
+    "category": "precise",
+    "latency_s": 262.8
+  },
+  {
+    "k": 5,
+    "context_relevance": 0.75,
+    "faithfulness": 0.9166666666666666,
+    "answer_relevancy": 0.8231589989657749,
+    "chunk_ids": [
+      "0428_001",
+      "0153_000",
+      "0428_002",
+      "0430_005",
+      "0106_002"
+    ],
+    "answer_preview": "\n\n1. **将手机文件移到外置存储卡**  \n   - 1. 通过数据线将手机与电脑连接。  \n   - 2. 在手机通知栏（从顶部向下滑动）中点击“USB计算机连接”或类似选项。  \n   - 3. 选择“打开USB存储设备”，此时电脑",
+    "query_id": "p03",
+    "category": "precise",
+    "latency_s": 356.4
+  },
+  {
+    "k": 2,
+    "context_relevance": 1.0,
+    "faithfulness": 0.25,
+    "answer_relevancy": 0.5110345671147535,
+    "chunk_ids": [
+      "0420_002",
+      "0420_001"
+    ],
+    "answer_preview": "\n\n1. 检查电池使用状态：通过系统自带的电池状态查看工具或设备管理界面，确认电池健康度及当前容量（参考【资料2】）。  \n2. 进行电池校准：使用电源管理软件或系统设置中的电池校准功能，按照提示完成充放电循环以修正电量显示误差（参考【资料",
+    "query_id": "f04",
+    "category": "symptom",
+    "latency_s": 269.6
+  },
+  {
+    "k": 3,
+    "context_relevance": 0.75,
+    "faithfulness": 0.3333333333333333,
+    "answer_relevancy": 0.5070302473106877,
+    "chunk_ids": [
+      "0420_002",
+      "0420_001",
+      "0420_000"
+    ],
+    "answer_preview": "\n\n1. 检查电池使用状态：通过系统自带的电池状态检测工具或第三方软件查看电池健康度，确认是否因电池老化导致续航下降。  \n2. 进行电池校准：使用电源管理软件或系统设置中的电池校准功能，按提示完成放电与充电循环以修正电量显示误差。  \n3",
+    "query_id": "f04",
+    "category": "symptom",
+    "latency_s": 246.7
+  },
+  {
+    "k": 5,
+    "context_relevance": 1.0,
+    "faithfulness": 0.875,
+    "answer_relevancy": 0.5283918574103074,
+    "chunk_ids": [
+      "0420_002",
+      "0420_001",
+      "0420_000",
+      "0386_000",
+      "0412_000"
+    ],
+    "answer_preview": "\n\n1. 检查设备电池使用状态，确认是否因电池老化导致续航下降。  \n2. 避免在电量完全耗尽后再充电，建议在电量剩余20%-30%时进行充电。  \n3. 使用电源管理工具中的“电池养护模式”或“电池精度校正”功能优化电池性能。  \n4. ",
+    "query_id": "f04",
+    "category": "symptom",
+    "latency_s": 217.5
+  },
+  {
+    "k": 2,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7574069347827774,
+    "chunk_ids": [
+      "0054_003",
+      "0054_002"
+    ],
+    "answer_preview": "\n\nDNS（Domain Name System）是域名系统，其核心作用是将易于记忆的域名（如 www.example.com ）翻译为计算机可识别的IP地址（如 202.101.139.188 ）。在网络通讯中，由于设备只能通过IP地址进",
+    "query_id": "d02",
+    "category": "detail",
+    "latency_s": 156.6
+  },
+  {
+    "k": 3,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7283530353799531,
+    "chunk_ids": [
+      "0054_003",
+      "0054_002",
+      "0054_001"
+    ],
+    "answer_preview": "\n\nDNS（Domain Name System）是域名系统，其核心作用是将便于记忆的域名（如 www.example.com）转换为计算机可识别的IP地址（如 202.101.139.188）。在网络通讯中，DNS通过解析域名与IP地址的",
+    "query_id": "d02",
+    "category": "detail",
+    "latency_s": 212.9
+  },
+  {
+    "k": 5,
+    "context_relevance": 1.0,
+    "faithfulness": 0.9230769230769231,
+    "answer_relevancy": 0.798502494878398,
+    "chunk_ids": [
+      "0054_003",
+      "0054_002",
+      "0054_001",
+      "0054_000",
+      "0561_000"
+    ],
+    "answer_preview": "\n\nDNS（Domain Name System，域名系统）是用于将域名（如 www.example.com）转换为对应IP地址（如 202.101.139.188）的网络服务。计算机在通信时仅能识别IP地址，而DNS通过解析域名，使其能够",
+    "query_id": "d02",
+    "category": "detail",
+    "latency_s": 171.5
+  },
+  {
+    "k": 2,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7304665944946077,
+    "chunk_ids": [
+      "0586_000",
+      "0231_001"
+    ],
+    "answer_preview": "\n\n1. **给分区或U盘分配盘符的步骤**：\n   - 按下“Windows徽标键+R键”，输入“compmgmt.msc”回车，打开系统管理界面。\n   - 在左侧导航栏中选择“磁盘管理”，在右侧查看所有磁盘和分区。\n   - 右键点击",
+    "query_id": "c09",
+    "category": "cross_document",
+    "latency_s": 280.5
+  },
+  {
+    "k": 3,
+    "context_relevance": 1.0,
+    "faithfulness": 0.875,
+    "answer_relevancy": 0.7529066919876014,
+    "chunk_ids": [
+      "0586_000",
+      "0231_001",
+      "0231_000"
+    ],
+    "answer_preview": "\n\n1. **分配盘符的操作步骤**：\n   - 按下 `Windows 键 + R`，输入 `compmgmt.msc` 回车，打开系统管理界面并进入 **磁盘管理**。\n   - 选中需要分配盘符的分区或U盘，右键选择 **更改驱动器和",
+    "query_id": "c09",
+    "category": "cross_document",
+    "latency_s": 249.5
+  },
+  {
+    "k": 5,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7395310960436414,
+    "chunk_ids": [
+      "0586_000",
+      "0231_001",
+      "0231_000",
+      "0231_002",
+      "0985_001"
+    ],
+    "answer_preview": "\n\n1. **分配盘符的操作步骤**：  \n   - 按 **Windows 徽标键+R键**，输入 `compmgmt.msc` 回车，打开系统管理界面。  \n   - 在左侧导航栏选择 **磁盘管理**，右侧会显示所有磁盘和分区信息。 ",
+    "query_id": "c09",
+    "category": "cross_document",
+    "latency_s": 845.8
+  },
+  {
+    "k": 2,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9303409444023342,
+    "chunk_ids": [
+      "0073_000",
+      "0074_001"
+    ],
+    "answer_preview": "\n\nWindows XP系统开机出现蓝屏错误0x0000008e的解决方案如下：  \n\n1. **强制关机并进入安全模式**  \n   - 在开机过程中出现蓝屏时，按住电源开关强制关机10秒。  \n   - 重新开机后，连续按下 **F8键",
+    "query_id": "h10",
+    "category": "hard",
+    "latency_s": 202.1
+  },
+  {
+    "k": 3,
+    "context_relevance": 1.0,
+    "faithfulness": 0.8,
+    "answer_relevancy": 0.4545752126638493,
+    "chunk_ids": [
+      "0073_000",
+      "0074_001",
+      "0073_002"
+    ],
+    "answer_preview": "\n\n1. 在开机时按住电源开关10秒强制关机，重复此操作直至进入高级启动菜单。  \n2. 使用方向键选择“安全模式”并回车进入。  \n3. 进入系统后，打开“添加或删除程序”页面，勾选“显示更新”，找到KB2859537补丁并删除。  \n4",
+    "query_id": "h10",
+    "category": "hard",
+    "latency_s": 199.4
+  },
+  {
+    "k": 5,
+    "context_relevance": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9311014828983502,
+    "chunk_ids": [
+      "0073_000",
+      "0074_001",
+      "0073_002",
+      "0073_001",
+      "0074_000"
+    ],
+    "answer_preview": "\n\nWindows XP系统开机出现蓝屏错误0x0000008e的解决方案如下：  \n\n1. **强制关机并进入安全模式**  \n   - 在蓝屏界面，按住电源开关10秒强制关机。  \n   - 重新开机后连续按下 **F8键**，进入高级",
+    "query_id": "h10",
+    "category": "hard",
+    "latency_s": 238.0
+  }
+]

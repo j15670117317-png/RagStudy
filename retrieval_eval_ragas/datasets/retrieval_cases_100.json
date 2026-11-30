@@ -1,0 +1,1610 @@
+[
+  {
+    "query_id": "p01",
+    "category": "precise",
+    "query": "如何使用U盘安装Windows系统？",
+    "relevant_document_ids": [
+      "0001"
+    ],
+    "relevant_chunk_ids": [
+      "0001_000"
+    ],
+    "relevance_judgments": {
+      "0001_000": 3
+    },
+    "source_document": "如何使用U盘安装Windows系统",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p02",
+    "category": "precise",
+    "query": "开机之后无任何反应怎么办？",
+    "relevant_document_ids": [
+      "0004"
+    ],
+    "relevant_chunk_ids": [
+      "0004_000"
+    ],
+    "relevance_judgments": {
+      "0004_000": 3
+    },
+    "source_document": "开机之后无任何反应怎么办",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p03",
+    "category": "precise",
+    "query": "如何将手机文件资料移至外置存储卡？",
+    "relevant_document_ids": [
+      "0099"
+    ],
+    "relevant_chunk_ids": [
+      "0099_000"
+    ],
+    "relevance_judgments": {
+      "0099_000": 3
+    },
+    "source_document": "如何将手机文件资料移至外置存储",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p04",
+    "category": "precise",
+    "query": "联想手机查询产品型号的方法是什么？",
+    "relevant_document_ids": [
+      "0103"
+    ],
+    "relevant_chunk_ids": [
+      "0103_000"
+    ],
+    "relevance_judgments": {
+      "0103_000": 3
+    },
+    "source_document": "联想手机查询产品型号的方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p05",
+    "category": "precise",
+    "query": "手机如何恢复已经删除的内置软件？",
+    "relevant_document_ids": [
+      "0126"
+    ],
+    "relevant_chunk_ids": [
+      "0126_000"
+    ],
+    "relevance_judgments": {
+      "0126_000": 3
+    },
+    "source_document": "手机如何恢复已经删除的内置软件",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p06",
+    "category": "precise",
+    "query": "联想手机A298t如何恢复出厂设置？",
+    "relevant_document_ids": [
+      "0128"
+    ],
+    "relevant_chunk_ids": [
+      "0128_000"
+    ],
+    "relevance_judgments": {
+      "0128_000": 3
+    },
+    "source_document": "联想手机A298t恢复出厂设置",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p07",
+    "category": "precise",
+    "query": "联想智能电视有什么特点？",
+    "relevant_document_ids": [
+      "0160"
+    ],
+    "relevant_chunk_ids": [
+      "0160_000"
+    ],
+    "relevance_judgments": {
+      "0160_000": 3
+    },
+    "source_document": "联想智能电视有什么特点",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p08",
+    "category": "precise",
+    "query": "电视的儿童锁是什么？如何使用？",
+    "relevant_document_ids": [
+      "0180"
+    ],
+    "relevant_chunk_ids": [
+      "0180_000"
+    ],
+    "relevance_judgments": {
+      "0180_000": 3
+    },
+    "source_document": "儿童锁是什么-如何使用",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p09",
+    "category": "precise",
+    "query": "智能电视遥控器比较费电怎么办？",
+    "relevant_document_ids": [
+      "0184"
+    ],
+    "relevant_chunk_ids": [
+      "0184_000"
+    ],
+    "relevance_judgments": {
+      "0184_000": 3
+    },
+    "source_document": "智能电视遥控器比较费电怎么办",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p10",
+    "category": "precise",
+    "query": "如何区分USB3.0和USB2.0接口？",
+    "relevant_document_ids": [
+      "0230"
+    ],
+    "relevant_chunk_ids": [
+      "0230_000"
+    ],
+    "relevance_judgments": {
+      "0230_000": 3
+    },
+    "source_document": "如何区分USB3.0和USB2.0",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p11",
+    "category": "precise",
+    "query": "电脑通过HDMI电缆连接电视如何操作？",
+    "relevant_document_ids": [
+      "0233"
+    ],
+    "relevant_chunk_ids": [
+      "0233_000"
+    ],
+    "relevance_judgments": {
+      "0233_000": 3
+    },
+    "source_document": "通过HDMI电缆连接电视的操作",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p12",
+    "category": "precise",
+    "query": "联想电脑的一键恢复功能键在什么位置？",
+    "relevant_document_ids": [
+      "0235"
+    ],
+    "relevant_chunk_ids": [
+      "0235_000"
+    ],
+    "relevance_judgments": {
+      "0235_000": 3
+    },
+    "source_document": "一键恢复功能键在什么位置",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p13",
+    "category": "precise",
+    "query": "Windows组策略怎么运行（打开）？",
+    "relevant_document_ids": [
+      "0240"
+    ],
+    "relevant_chunk_ids": [
+      "0240_000"
+    ],
+    "relevance_judgments": {
+      "0240_000": 3
+    },
+    "source_document": "Windows组策略运行方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p14",
+    "category": "precise",
+    "query": "如何安装金山毒霸杀毒软件？",
+    "relevant_document_ids": [
+      "0254"
+    ],
+    "relevant_chunk_ids": [
+      "0254_000"
+    ],
+    "relevance_judgments": {
+      "0254_000": 3
+    },
+    "source_document": "如何安装金山毒霸杀毒软件",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p15",
+    "category": "precise",
+    "query": "如何安装卡巴斯基杀毒软件？",
+    "relevant_document_ids": [
+      "0255"
+    ],
+    "relevant_chunk_ids": [
+      "0255_000"
+    ],
+    "relevance_judgments": {
+      "0255_000": 3
+    },
+    "source_document": "如何安装卡巴斯基杀毒软件",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p16",
+    "category": "precise",
+    "query": "如何安装瑞星杀毒软件？",
+    "relevant_document_ids": [
+      "0256"
+    ],
+    "relevant_chunk_ids": [
+      "0256_000"
+    ],
+    "relevance_judgments": {
+      "0256_000": 3
+    },
+    "source_document": "如何安装瑞星杀毒软件",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p17",
+    "category": "precise",
+    "query": "如何复制粘贴文件及文件夹？",
+    "relevant_document_ids": [
+      "0281"
+    ],
+    "relevant_chunk_ids": [
+      "0281_000"
+    ],
+    "relevance_judgments": {
+      "0281_000": 3
+    },
+    "source_document": "如何复制粘贴文件及文件夹",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p18",
+    "category": "precise",
+    "query": "如何进行磁盘清理？",
+    "relevant_document_ids": [
+      "0326"
+    ],
+    "relevant_chunk_ids": [
+      "0326_000"
+    ],
+    "relevance_judgments": {
+      "0326_000": 3
+    },
+    "source_document": "如何进行磁盘清理",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p19",
+    "category": "precise",
+    "query": "如何开启笔记本的蓝牙模块功能？",
+    "relevant_document_ids": [
+      "0355"
+    ],
+    "relevant_chunk_ids": [
+      "0355_000"
+    ],
+    "relevance_judgments": {
+      "0355_000": 3
+    },
+    "source_document": "如何开启蓝牙模块功能",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "p20",
+    "category": "precise",
+    "query": "为什么Windows 7中删除文件后在回收站里找不到？",
+    "relevant_document_ids": [
+      "0064"
+    ],
+    "relevant_chunk_ids": [
+      "0064_000"
+    ],
+    "relevance_judgments": {
+      "0064_000": 3
+    },
+    "source_document": "为什么Windows 7中删除文件之后，在回收站找不到呢",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s01",
+    "category": "synonym",
+    "query": "Excel单元格里显示了一堆井号（###），怎么解决？",
+    "relevant_document_ids": [
+      "0033"
+    ],
+    "relevant_chunk_ids": [
+      "0033_000"
+    ],
+    "relevance_judgments": {
+      "0033_000": 3
+    },
+    "source_document": "如何解决Excel显示###的问题",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s02",
+    "category": "synonym",
+    "query": "怎么去掉Excel表格里那条打印分页的虚线？",
+    "relevant_document_ids": [
+      "0032"
+    ],
+    "relevant_chunk_ids": [
+      "0032_000"
+    ],
+    "relevance_judgments": {
+      "0032_000": 3
+    },
+    "source_document": "如何删除Excel中的打印线",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s03",
+    "category": "synonym",
+    "query": "宽带拨号上网速度很慢，是什么故障、怎么排查？",
+    "relevant_document_ids": [
+      "0057"
+    ],
+    "relevant_chunk_ids": [
+      "0057_000"
+    ],
+    "relevance_judgments": {
+      "0057_000": 3
+    },
+    "source_document": "如何解决ADSL上网慢的故障",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s04",
+    "category": "synonym",
+    "query": "IE浏览器里打印网页或者看网页内容显示不出来，怎么处理？",
+    "relevant_document_ids": [
+      "0060"
+    ],
+    "relevant_chunk_ids": [
+      "0060_000"
+    ],
+    "relevance_judgments": {
+      "0060_000": 3
+    },
+    "source_document": "无法在IE中打印或查看网页",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s05",
+    "category": "synonym",
+    "query": "新圆梦F系列的电脑玩游戏特别卡，怎么办？",
+    "relevant_document_ids": [
+      "0076"
+    ],
+    "relevant_chunk_ids": [
+      "0076_000"
+    ],
+    "relevance_judgments": {
+      "0076_000": 3
+    },
+    "source_document": "新圆梦F系列电脑运行游戏卡",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s06",
+    "category": "synonym",
+    "query": "联想A788t手机想刷机升级系统固件，怎么弄？",
+    "relevant_document_ids": [
+      "0117"
+    ],
+    "relevant_chunk_ids": [
+      "0117_000"
+    ],
+    "relevance_judgments": {
+      "0117_000": 3
+    },
+    "source_document": "联想手机A788t系统固件升级",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s07",
+    "category": "synonym",
+    "query": "联想手机怎么更换桌面壁纸（静态图）？",
+    "relevant_document_ids": [
+      "0144"
+    ],
+    "relevant_chunk_ids": [
+      "0144_000"
+    ],
+    "relevance_judgments": {
+      "0144_000": 3
+    },
+    "source_document": "联想手机如何更换桌面墙纸",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s08",
+    "category": "synonym",
+    "query": "怎么在联想手机桌面上新建一个文件夹来整理图标？",
+    "relevant_document_ids": [
+      "0154"
+    ],
+    "relevant_chunk_ids": [
+      "0154_000"
+    ],
+    "relevance_judgments": {
+      "0154_000": 3
+    },
+    "source_document": "联想手机如何在桌面上添加文件夹",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s09",
+    "category": "synonym",
+    "query": "手机丢了，怎么防止里面的信息泄露？",
+    "relevant_document_ids": [
+      "0156"
+    ],
+    "relevant_chunk_ids": [
+      "0156_000"
+    ],
+    "relevance_judgments": {
+      "0156_000": 3
+    },
+    "source_document": "手机丢失后造成的信息泄露如何预防",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s10",
+    "category": "synonym",
+    "query": "新买的联想智能电视第一次开机需要激活吗？",
+    "relevant_document_ids": [
+      "0164"
+    ],
+    "relevant_chunk_ids": [
+      "0164_000"
+    ],
+    "relevance_judgments": {
+      "0164_000": 3
+    },
+    "source_document": "智能电视首次使用是否需要激活",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s11",
+    "category": "synonym",
+    "query": "电视播放视频时流畅、高清、超清、蓝光、4K这些清晰度有什么区别？",
+    "relevant_document_ids": [
+      "0168"
+    ],
+    "relevant_chunk_ids": [
+      "0168_000"
+    ],
+    "relevance_judgments": {
+      "0168_000": 3
+    },
+    "source_document": "流畅、高清、超清、蓝光、4K都是什么意思",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s12",
+    "category": "synonym",
+    "query": "用语音搜索电视节目，电视识别不出来我说话，怎么办？",
+    "relevant_document_ids": [
+      "0170"
+    ],
+    "relevant_chunk_ids": [
+      "0170_000"
+    ],
+    "relevance_judgments": {
+      "0170_000": 3
+    },
+    "source_document": "智能电视语音搜索功能无法识别我的声音",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s13",
+    "category": "synonym",
+    "query": "联想智能电视能唱卡拉OK吗？",
+    "relevant_document_ids": [
+      "0177"
+    ],
+    "relevant_chunk_ids": [
+      "0177_000"
+    ],
+    "relevance_judgments": {
+      "0177_000": 3
+    },
+    "source_document": "联想智能电视是否支持卡拉OK功能",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s14",
+    "category": "synonym",
+    "query": "联想智能电视可以玩游戏吗？支持哪些游戏？",
+    "relevant_document_ids": [
+      "0178"
+    ],
+    "relevant_chunk_ids": [
+      "0178_000"
+    ],
+    "relevance_judgments": {
+      "0178_000": 3
+    },
+    "source_document": "智能电视能玩游戏么？哪些游戏可以",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s15",
+    "category": "synonym",
+    "query": "Win系统的应用商店打不开了，怎么修复？",
+    "relevant_document_ids": [
+      "0246"
+    ],
+    "relevant_chunk_ids": [
+      "0246_000"
+    ],
+    "relevance_judgments": {
+      "0246_000": 3
+    },
+    "source_document": "Windows应用商店无法打开",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s16",
+    "category": "synonym",
+    "query": "键盘上切换大小写字母用哪个键？",
+    "relevant_document_ids": [
+      "0283"
+    ],
+    "relevant_chunk_ids": [
+      "0283_000"
+    ],
+    "relevance_judgments": {
+      "0283_000": 3
+    },
+    "source_document": "如何使用字母大小写按键",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s17",
+    "category": "synonym",
+    "query": "怎么看DVD光驱还剩下几次更改区域码的机会？",
+    "relevant_document_ids": [
+      "0332"
+    ],
+    "relevant_chunk_ids": [
+      "0332_000"
+    ],
+    "relevance_judgments": {
+      "0332_000": 3
+    },
+    "source_document": "如何查看DVD光驱的区域码更改次数",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s18",
+    "category": "synonym",
+    "query": "笔记本的麦克风插孔在哪个位置？",
+    "relevant_document_ids": [
+      "0391"
+    ],
+    "relevant_chunk_ids": [
+      "0391_000"
+    ],
+    "relevance_judgments": {
+      "0391_000": 3
+    },
+    "source_document": "如何查找电脑麦克风的接口位置",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s19",
+    "category": "synonym",
+    "query": "怎么用AIDA64查看电脑的主板型号？",
+    "relevant_document_ids": [
+      "0393"
+    ],
+    "relevant_chunk_ids": [
+      "0393_000"
+    ],
+    "relevance_judgments": {
+      "0393_000": 3
+    },
+    "source_document": "AIDA64中查看主板型号的方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "s20",
+    "category": "synonym",
+    "query": "怎么让鲁大师不要开机自动运行？",
+    "relevant_document_ids": [
+      "0502"
+    ],
+    "relevant_chunk_ids": [
+      "0502_000"
+    ],
+    "relevance_judgments": {
+      "0502_000": 3
+    },
+    "source_document": "如何禁止鲁大师开机启动",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d01",
+    "category": "detail",
+    "query": "Windows XP系统下Excel文件菜单变灰，删除哪个文件可以解决？",
+    "relevant_document_ids": [
+      "0025"
+    ],
+    "relevant_chunk_ids": [
+      "0025_002"
+    ],
+    "relevance_judgments": {
+      "0025_002": 3
+    },
+    "source_document": "Excel文件菜单及相关功能灰色不可用怎么办",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d02",
+    "category": "detail",
+    "query": "什么是DNS？它在网络通讯中起什么作用？",
+    "relevant_document_ids": [
+      "0054"
+    ],
+    "relevant_chunk_ids": [
+      "0054_003"
+    ],
+    "relevance_judgments": {
+      "0054_003": 3
+    },
+    "source_document": "设置正确的DNS解决上网慢下驱动慢的问题",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d03",
+    "category": "detail",
+    "query": "ADSL宽带经常掉线，为什么手机不能放在Modem旁边？",
+    "relevant_document_ids": [
+      "0055"
+    ],
+    "relevant_chunk_ids": [
+      "0055_001"
+    ],
+    "relevance_judgments": {
+      "0055_001": 3
+    },
+    "source_document": "宽带连接频繁掉线",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d04",
+    "category": "detail",
+    "query": "分离器和ADSL Modem之间的连线过长会导致什么问题？",
+    "relevant_document_ids": [
+      "0055"
+    ],
+    "relevant_chunk_ids": [
+      "0055_002"
+    ],
+    "relevance_judgments": {
+      "0055_002": 3
+    },
+    "source_document": "宽带连接频繁掉线",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d05",
+    "category": "detail",
+    "query": "只能上QQ不能开网页，需要禁用哪个服务（会产生alg.exe进程）？",
+    "relevant_document_ids": [
+      "0056"
+    ],
+    "relevant_chunk_ids": [
+      "0056_001"
+    ],
+    "relevance_judgments": {
+      "0056_001": 3
+    },
+    "source_document": "QQ可以登录但网页打不开或者很慢",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d06",
+    "category": "detail",
+    "query": "网页只能打开首页、打不开二级链接，可以用什么命令重新注册DLL修复？",
+    "relevant_document_ids": [
+      "0056"
+    ],
+    "relevant_chunk_ids": [
+      "0056_002"
+    ],
+    "relevance_judgments": {
+      "0056_002": 3
+    },
+    "source_document": "QQ可以登录但网页打不开或者很慢",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d07",
+    "category": "detail",
+    "query": "Windows 8系统无线连不上，如何检查并关闭飞行模式？",
+    "relevant_document_ids": [
+      "0082"
+    ],
+    "relevant_chunk_ids": [
+      "0082_002"
+    ],
+    "relevance_judgments": {
+      "0082_002": 3
+    },
+    "source_document": "Lenovo G485无线网络连接不上的解决方案",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d08",
+    "category": "detail",
+    "query": "联想手机想把应用转移到存储卡，在哪里设置默认存储位置？",
+    "relevant_document_ids": [
+      "0106"
+    ],
+    "relevant_chunk_ids": [
+      "0106_002"
+    ],
+    "relevance_judgments": {
+      "0106_002": 3
+    },
+    "source_document": "手机改善系统空间不足的方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d09",
+    "category": "detail",
+    "query": "手机充电时发热严重，有哪些原因？",
+    "relevant_document_ids": [
+      "0108"
+    ],
+    "relevant_chunk_ids": [
+      "0108_001"
+    ],
+    "relevance_judgments": {
+      "0108_001": 3
+    },
+    "source_document": "改善手机或平板机身发热的办法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d10",
+    "category": "detail",
+    "query": "Windows XP下如何手动设置静态IP地址（从哪个入口进入）？",
+    "relevant_document_ids": [
+      "0210"
+    ],
+    "relevant_chunk_ids": [
+      "0210_001"
+    ],
+    "relevance_judgments": {
+      "0210_001": 3
+    },
+    "source_document": "如何设置IP地址",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d11",
+    "category": "detail",
+    "query": "激光打印机卡纸，如何从顶盖区域取出卡纸？",
+    "relevant_document_ids": [
+      "0213"
+    ],
+    "relevant_chunk_ids": [
+      "0213_002"
+    ],
+    "relevance_judgments": {
+      "0213_002": 3
+    },
+    "source_document": "激光打印机卡纸的解决方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d12",
+    "category": "detail",
+    "query": "纸张卡在打印机顶部输出区域，通过哪里取出？",
+    "relevant_document_ids": [
+      "0213"
+    ],
+    "relevant_chunk_ids": [
+      "0213_003"
+    ],
+    "relevance_judgments": {
+      "0213_003": 3
+    },
+    "source_document": "激光打印机卡纸的解决方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d13",
+    "category": "detail",
+    "query": "NVIDIA双显卡笔记本如何给指定程序分配高性能显卡？",
+    "relevant_document_ids": [
+      "0222"
+    ],
+    "relevant_chunk_ids": [
+      "0222_002"
+    ],
+    "relevance_judgments": {
+      "0222_002": 3
+    },
+    "source_document": "笔记本双显卡如何切换",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d14",
+    "category": "detail",
+    "query": "给分区分配盘符，在运行框输入哪个命令打开磁盘管理？",
+    "relevant_document_ids": [
+      "0231"
+    ],
+    "relevant_chunk_ids": [
+      "0231_001"
+    ],
+    "relevance_judgments": {
+      "0231_001": 3
+    },
+    "source_document": "如何给某分区、光驱、U盘分配盘符",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d15",
+    "category": "detail",
+    "query": "Windows 8文件历史记录里的“4/4”表示什么意思？",
+    "relevant_document_ids": [
+      "0243"
+    ],
+    "relevant_chunk_ids": [
+      "0243_002"
+    ],
+    "relevance_judgments": {
+      "0243_002": 3
+    },
+    "source_document": "Windows 8系统使用文件历史记录备份、恢复数据",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d16",
+    "category": "detail",
+    "query": "系统休眠选项消失了，用什么命令重新启用休眠？",
+    "relevant_document_ids": [
+      "0276"
+    ],
+    "relevant_chunk_ids": [
+      "0276_007"
+    ],
+    "relevance_judgments": {
+      "0276_007": 3
+    },
+    "source_document": "Windows自带电源管理的设置方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d17",
+    "category": "detail",
+    "query": "两台电脑共享访问，Windows XP下对计算机名和工作组有什么要求？",
+    "relevant_document_ids": [
+      "0284"
+    ],
+    "relevant_chunk_ids": [
+      "0284_001"
+    ],
+    "relevance_judgments": {
+      "0284_001": 3
+    },
+    "source_document": "两台电脑如何共享访问",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d18",
+    "category": "detail",
+    "query": "Windows 8/8.1如何进入高级启动选项（开机时按住什么键点重启）？",
+    "relevant_document_ids": [
+      "0319"
+    ],
+    "relevant_chunk_ids": [
+      "0319_002"
+    ],
+    "relevance_judgments": {
+      "0319_002": 3
+    },
+    "source_document": "如何进入Windows高级选项菜单",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d19",
+    "category": "detail",
+    "query": "建立宽带拨号连接后，如何在桌面创建拨号快捷方式？",
+    "relevant_document_ids": [
+      "0346"
+    ],
+    "relevant_chunk_ids": [
+      "0346_002"
+    ],
+    "relevance_judgments": {
+      "0346_002": 3
+    },
+    "source_document": "如何建立宽带拨号连接",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "d20",
+    "category": "detail",
+    "query": "配置RAID磁盘阵列，进入BIOS后按什么组合键进入RAID配置界面？",
+    "relevant_document_ids": [
+      "0296"
+    ],
+    "relevant_chunk_ids": [
+      "0296_001"
+    ],
+    "relevance_judgments": {
+      "0296_001": 3
+    },
+    "source_document": "如何配置磁盘阵列（RAID）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a01",
+    "category": "ambiguous",
+    "query": "电脑开不了机，按电源键没反应",
+    "relevant_document_ids": [
+      "0004"
+    ],
+    "relevant_chunk_ids": [
+      "0004_000"
+    ],
+    "relevance_judgments": {
+      "0004_000": 3
+    },
+    "source_document": "开机之后无任何反应怎么办",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a02",
+    "category": "ambiguous",
+    "query": "上网很慢怎么办？",
+    "relevant_document_ids": [
+      "0054",
+      "0057"
+    ],
+    "relevant_chunk_ids": [
+      "0057_000",
+      "0054_000"
+    ],
+    "relevance_judgments": {
+      "0057_000": 3,
+      "0054_000": 2
+    },
+    "source_document": "ADSL上网慢 / DNS设置",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a03",
+    "category": "ambiguous",
+    "query": "笔记本很烫手",
+    "relevant_document_ids": [
+      "0383"
+    ],
+    "relevant_chunk_ids": [
+      "0383_000"
+    ],
+    "relevance_judgments": {
+      "0383_000": 3
+    },
+    "source_document": "电脑热怎么办",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a04",
+    "category": "ambiguous",
+    "query": "电池不耐用了",
+    "relevant_document_ids": [
+      "0381",
+      "0420"
+    ],
+    "relevant_chunk_ids": [
+      "0381_000",
+      "0420_001"
+    ],
+    "relevance_judgments": {
+      "0381_000": 3,
+      "0420_001": 2
+    },
+    "source_document": "电池保养 / 电池充电保养",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a05",
+    "category": "ambiguous",
+    "query": "打印机卡纸了",
+    "relevant_document_ids": [
+      "0213",
+      "0879"
+    ],
+    "relevant_chunk_ids": [
+      "0879_000",
+      "0213_002"
+    ],
+    "relevance_judgments": {
+      "0879_000": 3,
+      "0213_002": 2
+    },
+    "source_document": "彩色喷墨打印机卡纸 / 激光打印机卡纸",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a06",
+    "category": "ambiguous",
+    "query": "手机存储空间不足",
+    "relevant_document_ids": [
+      "0106"
+    ],
+    "relevant_chunk_ids": [
+      "0106_001"
+    ],
+    "relevance_judgments": {
+      "0106_001": 3
+    },
+    "source_document": "手机改善系统空间不足的方法",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a07",
+    "category": "ambiguous",
+    "query": "无线网连不上了",
+    "relevant_document_ids": [
+      "0267"
+    ],
+    "relevant_chunk_ids": [
+      "0267_000"
+    ],
+    "relevance_judgments": {
+      "0267_000": 3
+    },
+    "source_document": "在Windows XP下连接无线网络",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a08",
+    "category": "ambiguous",
+    "query": "怎么进BIOS设置",
+    "relevant_document_ids": [
+      "0373"
+    ],
+    "relevant_chunk_ids": [
+      "0373_001"
+    ],
+    "relevance_judgments": {
+      "0373_001": 3
+    },
+    "source_document": "联想笔记本电脑如何进入BIOS",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a09",
+    "category": "ambiguous",
+    "query": "想重装系统",
+    "relevant_document_ids": [
+      "0395",
+      "0869",
+      "0937"
+    ],
+    "relevant_chunk_ids": [
+      "0395_001",
+      "0869_000",
+      "0937_000"
+    ],
+    "relevance_judgments": {
+      "0395_001": 3,
+      "0869_000": 3,
+      "0937_000": 2
+    },
+    "source_document": "Windows操作系统安装、改装、升级的操作指导汇总 / 常用操作系统的安装方法 / 系统恢复光盘",
+    "annotation_status": "已复核"
+  },
+  {
+    "query_id": "a10",
+    "category": "ambiguous",
+    "query": "怎么杀毒",
+    "relevant_document_ids": [
+      "0228"
+    ],
+    "relevant_chunk_ids": [
+      "0228_000"
+    ],
+    "relevance_judgments": {
+      "0228_000": 3
+    },
+    "source_document": "如何查杀病毒",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a11",
+    "category": "ambiguous",
+    "query": "怎么设置开机自启动程序",
+    "relevant_document_ids": [
+      "0299"
+    ],
+    "relevant_chunk_ids": [
+      "0299_000"
+    ],
+    "relevance_judgments": {
+      "0299_000": 3
+    },
+    "source_document": "如何使用msconfig设置开机启动项",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a12",
+    "category": "ambiguous",
+    "query": "怎么调节屏幕亮度",
+    "relevant_document_ids": [
+      "0216",
+      "0401"
+    ],
+    "relevant_chunk_ids": [
+      "0216_000",
+      "0401_001"
+    ],
+    "relevance_judgments": {
+      "0216_000": 3,
+      "0401_001": 2
+    },
+    "source_document": "显卡驱动调整亮度 / 电脑屏幕亮度",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a13",
+    "category": "ambiguous",
+    "query": "电脑经常死机",
+    "relevant_document_ids": [
+      "0384"
+    ],
+    "relevant_chunk_ids": [
+      "0384_001"
+    ],
+    "relevance_judgments": {
+      "0384_001": 3
+    },
+    "source_document": "电脑经常死机",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a14",
+    "category": "ambiguous",
+    "query": "两台电脑怎么互相访问",
+    "relevant_document_ids": [
+      "0284"
+    ],
+    "relevant_chunk_ids": [
+      "0284_001"
+    ],
+    "relevance_judgments": {
+      "0284_001": 3
+    },
+    "source_document": "两台电脑如何共享访问",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "a15",
+    "category": "ambiguous",
+    "query": "怎么连接打印机",
+    "relevant_document_ids": [
+      "0365"
+    ],
+    "relevant_chunk_ids": [
+      "0365_001",
+      "0365_002"
+    ],
+    "relevance_judgments": {
+      "0365_001": 3,
+      "0365_002": 2
+    },
+    "source_document": "如何安装网络打印机（XP Win7 Win8）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c01",
+    "category": "cross_document",
+    "query": "想在电脑上使用微信，网页版和电脑版分别怎么用？",
+    "relevant_document_ids": [
+      "0458",
+      "0459"
+    ],
+    "relevant_chunk_ids": [
+      "0458_000",
+      "0459_000"
+    ],
+    "relevance_judgments": {
+      "0458_000": 3,
+      "0459_000": 3
+    },
+    "source_document": "微信网页版 / 微信电脑版",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c02",
+    "category": "cross_document",
+    "query": "用暴风影音怎么下载电影？怎么让播放更流畅？",
+    "relevant_document_ids": [
+      "0480",
+      "0481"
+    ],
+    "relevant_chunk_ids": [
+      "0480_000",
+      "0481_000"
+    ],
+    "relevance_judgments": {
+      "0480_000": 3,
+      "0481_000": 3
+    },
+    "source_document": "暴风影音下载电影 / 播放更流畅技巧",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c03",
+    "category": "cross_document",
+    "query": "鲁大师有哪些功能？怎么用它给电脑跑分？",
+    "relevant_document_ids": [
+      "0500",
+      "0501"
+    ],
+    "relevant_chunk_ids": [
+      "0500_000",
+      "0501_000"
+    ],
+    "relevance_judgments": {
+      "0500_000": 3,
+      "0501_000": 3
+    },
+    "source_document": "鲁大师功能 / 鲁大师跑分",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c04",
+    "category": "cross_document",
+    "query": "笔记本电池怎么保养？电池充不进电怎么办？",
+    "relevant_document_ids": [
+      "0381",
+      "0386"
+    ],
+    "relevant_chunk_ids": [
+      "0381_000",
+      "0386_000"
+    ],
+    "relevance_judgments": {
+      "0381_000": 3,
+      "0386_000": 3
+    },
+    "source_document": "电池保养 / 笔记本电池不能充电",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c05",
+    "category": "cross_document",
+    "query": "怎么查看网卡MAC地址？网卡的电源管理选项怎么关？",
+    "relevant_document_ids": [
+      "0363",
+      "0364"
+    ],
+    "relevant_chunk_ids": [
+      "0364_000",
+      "0363_000"
+    ],
+    "relevance_judgments": {
+      "0364_000": 3,
+      "0363_000": 3
+    },
+    "source_document": "查看网卡物理地址 / 关闭网卡电源管理",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c06",
+    "category": "cross_document",
+    "query": "Windows组策略怎么打开？打不开怎么办？",
+    "relevant_document_ids": [
+      "0240",
+      "0241"
+    ],
+    "relevant_chunk_ids": [
+      "0240_000",
+      "0241_000"
+    ],
+    "relevance_judgments": {
+      "0240_000": 3,
+      "0241_000": 3
+    },
+    "source_document": "组策略运行 / 组策略无法打开",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c07",
+    "category": "cross_document",
+    "query": "电脑想装杀毒软件，金山毒霸、卡巴斯基、瑞星分别怎么安装？",
+    "relevant_document_ids": [
+      "0254",
+      "0255",
+      "0256"
+    ],
+    "relevant_chunk_ids": [
+      "0254_000",
+      "0255_000",
+      "0256_000"
+    ],
+    "relevance_judgments": {
+      "0254_000": 3,
+      "0255_000": 3,
+      "0256_000": 3
+    },
+    "source_document": "金山毒霸 / 卡巴斯基 / 瑞星安装",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c08",
+    "category": "cross_document",
+    "query": "联想一键恢复的功能键在哪？不同版本怎么备份和恢复？",
+    "relevant_document_ids": [
+      "0235",
+      "0338"
+    ],
+    "relevant_chunk_ids": [
+      "0235_000",
+      "0338_002"
+    ],
+    "relevance_judgments": {
+      "0235_000": 3,
+      "0338_002": 3
+    },
+    "source_document": "一键恢复功能键位置 / 一键恢复各版本汇总",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c09",
+    "category": "cross_document",
+    "query": "怎么给分区或U盘分配盘符？XP下U盘插上没盘符怎么解决？",
+    "relevant_document_ids": [
+      "0231",
+      "0586"
+    ],
+    "relevant_chunk_ids": [
+      "0231_001",
+      "0586_000"
+    ],
+    "relevance_judgments": {
+      "0231_001": 3,
+      "0586_000": 3
+    },
+    "source_document": "分配盘符 / XP优盘无盘符",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c10",
+    "category": "cross_document",
+    "query": "怎么设置休眠？Win7系统自带哪些电源计划？",
+    "relevant_document_ids": [
+      "0276",
+      "0339"
+    ],
+    "relevant_chunk_ids": [
+      "0339_001",
+      "0276_004"
+    ],
+    "relevance_judgments": {
+      "0339_001": 3,
+      "0276_004": 3
+    },
+    "source_document": "休眠待机睡眠设置 / Win7电源计划",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c11",
+    "category": "cross_document",
+    "query": "Win7和Win8分别怎么关闭笔记本触控板？",
+    "relevant_document_ids": [
+      "0413",
+      "0414"
+    ],
+    "relevant_chunk_ids": [
+      "0414_000",
+      "0413_000"
+    ],
+    "relevance_judgments": {
+      "0414_000": 3,
+      "0413_000": 3
+    },
+    "source_document": "Win7关闭触控板 / Win8关闭触控板",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c12",
+    "category": "cross_document",
+    "query": "笔记本的前置麦克风和后置麦克风分别怎么启用？",
+    "relevant_document_ids": [
+      "0379",
+      "0389"
+    ],
+    "relevant_chunk_ids": [
+      "0389_001",
+      "0379_000"
+    ],
+    "relevance_judgments": {
+      "0389_001": 3,
+      "0379_000": 3
+    },
+    "source_document": "启用前置麦克风 / 启用后置麦克风",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c13",
+    "category": "cross_document",
+    "query": "Windows防火墙怎么开启和关闭？",
+    "relevant_document_ids": [
+      "0248",
+      "0251"
+    ],
+    "relevant_chunk_ids": [
+      "0248_000",
+      "0251_001"
+    ],
+    "relevance_judgments": {
+      "0248_000": 3,
+      "0251_001": 3
+    },
+    "source_document": "启动防火墙 / 关闭系统防火墙",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c14",
+    "category": "cross_document",
+    "query": "怎么开启蓝牙并添加蓝牙设备？",
+    "relevant_document_ids": [
+      "0355",
+      "0356"
+    ],
+    "relevant_chunk_ids": [
+      "0355_000",
+      "0356_001"
+    ],
+    "relevance_judgments": {
+      "0355_000": 3,
+      "0356_001": 3
+    },
+    "source_document": "开启蓝牙模块 / 添加启用蓝牙设备",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "c15",
+    "category": "cross_document",
+    "query": "Win7和Win8分别怎么备份、恢复文件数据？",
+    "relevant_document_ids": [
+      "0242",
+      "0243"
+    ],
+    "relevant_chunk_ids": [
+      "0242_001",
+      "0243_001"
+    ],
+    "relevance_judgments": {
+      "0242_001": 3,
+      "0243_001": 3
+    },
+    "source_document": "Win7恢复数据 / Win8文件历史记录",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n01",
+    "category": "no_answer",
+    "query": "如何用Python做数据分析？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n02",
+    "category": "no_answer",
+    "query": "信用卡逾期了怎么办？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n03",
+    "category": "no_answer",
+    "query": "怎么做红烧肉？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n04",
+    "category": "no_answer",
+    "query": "考研报名流程是什么？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n05",
+    "category": "no_answer",
+    "query": "如何办理出国签证？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n06",
+    "category": "no_answer",
+    "query": "如何用Docker部署一个服务？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n07",
+    "category": "no_answer",
+    "query": "怎么给家里的猫驱虫？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n08",
+    "category": "no_answer",
+    "query": "房产过户需要哪些手续？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n09",
+    "category": "no_answer",
+    "query": "新能源汽车怎么选？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  },
+  {
+    "query_id": "n10",
+    "category": "no_answer",
+    "query": "吉他入门该怎么练？",
+    "relevant_document_ids": [],
+    "relevant_chunk_ids": [],
+    "relevance_judgments": {},
+    "source_document": "（无——知识库未收录该主题）",
+    "annotation_status": "待人工复核"
+  }
+]

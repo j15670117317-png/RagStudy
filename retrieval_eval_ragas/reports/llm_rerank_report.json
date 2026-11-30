@@ -1,0 +1,799 @@
+{
+  "experiment_id": "llm_rerank_offline_eval_v1",
+  "model": "Qwen/Qwen3-32B",
+  "truncate_chars": 800,
+  "gating_threshold": 0.5,
+  "summary": {
+    "total_cases": 10,
+    "valid_llm_cases": 10,
+    "baseline.hit_rate@3": 1.0,
+    "baseline.mrr@3": 1.0,
+    "baseline.ndcg@3": 1.0,
+    "baseline.id_based_context_recall": 1.0,
+    "baseline.id_based_context_precision": 0.3333333333333333,
+    "baseline.document_recall@3": 1.0,
+    "llm_top3.hit_rate@3": 1.0,
+    "llm_top3.mrr@3": 0.95,
+    "llm_top3.ndcg@3": 0.9630929753571458,
+    "llm_top3.id_based_context_recall": 1.0,
+    "llm_top3.id_based_context_precision": 0.3333333333333333,
+    "llm_top3.document_recall@3": 1.0,
+    "llm_diverse_top3.hit_rate@3": 1.0,
+    "llm_diverse_top3.mrr@3": 0.95,
+    "llm_diverse_top3.ndcg@3": 0.9630929753571458,
+    "llm_diverse_top3.id_based_context_recall": 1.0,
+    "llm_diverse_top3.id_based_context_precision": 0.3333333333333333,
+    "llm_diverse_top3.document_recall@3": 1.0,
+    "categories": {
+      "precise": {
+        "n": 10,
+        "baseline.hit_rate@3": 1.0,
+        "baseline.mrr@3": 1.0,
+        "baseline.id_based_context_recall": 1.0,
+        "llm_top3.hit_rate@3": 1.0,
+        "llm_top3.mrr@3": 0.95,
+        "llm_top3.id_based_context_recall": 1.0,
+        "llm_diverse_top3.hit_rate@3": 1.0,
+        "llm_diverse_top3.mrr@3": 0.95,
+        "llm_diverse_top3.id_based_context_recall": 1.0
+      }
+    },
+    "no_answer_llm_max_score_mean": null,
+    "no_answer_llm_max_score_max": null,
+    "answered_llm_max_score_mean": 0.96,
+    "answered_llm_max_score_min": 0.9,
+    "no_answer_misretrieval_ratio": null,
+    "rescued_vs_baseline": [],
+    "regressed_vs_baseline": []
+  },
+  "cases": [
+    {
+      "query_id": "p01",
+      "category": "precise",
+      "query": "如何使用U盘安装Windows系统？",
+      "llm_scores": {
+        "0001_000": 0.9,
+        "0531_000": 0.85,
+        "0395_001": 0.8,
+        "0395_003": 0.4,
+        "0946_000": 0.0,
+        "0395_000": 0.6,
+        "0985_002": 0.2,
+        "0869_000": 0.5,
+        "0395_002": 0.7,
+        "0985_001": 0.2,
+        "0394_000": 0.0
+      },
+      "missing_scored_ids": [],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0001_000",
+          "0531_000",
+          "0395_001",
+          "0395_003",
+          "0946_000",
+          "0395_000",
+          "0985_002",
+          "0869_000",
+          "0395_002",
+          "0985_001",
+          "0394_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0001_000",
+          "0531_000",
+          "0395_001"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0001_000",
+          "0531_000",
+          "0395_001"
+        ],
+        "baseline_final_chunk_ids": [
+          "0001_000",
+          "0531_000",
+          "0395_001"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p02",
+      "category": "precise",
+      "query": "开机之后无任何反应怎么办？",
+      "llm_scores": {
+        "0004_000": 0.95,
+        "0439_000": 0.6,
+        "0450_000": 0.6,
+        "0319_001": 0.7,
+        "0069_001": 0.7,
+        "0406_000": 0.7,
+        "0398_002": 0.3,
+        "0069_002": 0.4,
+        "0075_001": 0.7,
+        "0447_000": 0.6
+      },
+      "missing_scored_ids": [],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0004_000",
+          "0439_000",
+          "0450_000",
+          "0319_001",
+          "0069_001",
+          "0406_000",
+          "0398_002",
+          "0069_002",
+          "0075_001",
+          "0447_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0004_000",
+          "0069_001",
+          "0075_001"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0004_000",
+          "0319_001",
+          "0069_001"
+        ],
+        "baseline_final_chunk_ids": [
+          "0004_000",
+          "0439_000",
+          "0450_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p03",
+      "category": "precise",
+      "query": "如何将手机文件资料移至外置存储卡？",
+      "llm_scores": {
+        "0099_000": 0.9,
+        "0428_001": 0.95,
+        "0428_002": 0.9,
+        "0428_000": 0.85,
+        "0106_002": 0.6,
+        "0106_001": 0.55,
+        "0106_003": 0.2,
+        "0430_003": 0.1,
+        "0504_000": 0.05,
+        "0281_000": 0.4
+      },
+      "missing_scored_ids": [
+        "0153_000"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.6309297535714575,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.6309297535714575,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0099_000",
+          "0428_001",
+          "0428_002",
+          "0428_000",
+          "0106_002",
+          "0106_001",
+          "0153_000",
+          "0106_003",
+          "0430_003",
+          "0504_000",
+          "0281_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0428_001",
+          "0099_000",
+          "0428_002"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0428_001",
+          "0099_000",
+          "0106_002"
+        ],
+        "baseline_final_chunk_ids": [
+          "0099_000",
+          "0428_001",
+          "0106_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p04",
+      "category": "precise",
+      "query": "联想手机查询产品型号的方法是什么？",
+      "llm_scores": {
+        "0103_000": 1.0,
+        "0449_000": 0.6,
+        "0234_000": 0.0,
+        "0453_000": 0.5,
+        "0006_001": 0.0,
+        "0454_000": 0.5,
+        "0430_000": 0.4,
+        "0206_000": 0.5,
+        "0131_001": 0.5,
+        "0429_000": 0.5,
+        "0006_000": 0.0
+      },
+      "missing_scored_ids": [],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0103_000",
+          "0449_000",
+          "0234_000",
+          "0453_000",
+          "0006_001",
+          "0454_000",
+          "0430_000",
+          "0206_000",
+          "0429_000",
+          "0131_001",
+          "0006_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0103_000",
+          "0449_000",
+          "0131_001"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0103_000",
+          "0449_000",
+          "0453_000"
+        ],
+        "baseline_final_chunk_ids": [
+          "0103_000",
+          "0449_000",
+          "0234_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p05",
+      "category": "precise",
+      "query": "手机如何恢复已经删除的内置软件？",
+      "llm_scores": {
+        "0126_000": 0.95,
+        "0106_002": 0.2,
+        "0106_001": 0.15,
+        "0127_000": 0.1,
+        "0432_001": 0.45,
+        "0441_001": 0.5,
+        "0441_002": 0.5,
+        "0428_001": 0.25,
+        "0428_002": 0.3,
+        "0741_000": 0.05,
+        "0128_000": 0.65
+      },
+      "missing_scored_ids": [
+        "0106_003"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0126_000",
+          "0106_002",
+          "0106_001",
+          "0127_000",
+          "0432_001",
+          "0441_001",
+          "0428_002",
+          "0441_002",
+          "0428_001",
+          "0106_003",
+          "0741_000",
+          "0128_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0126_000",
+          "0128_000",
+          "0441_001"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0126_000",
+          "0128_000",
+          "0441_001"
+        ],
+        "baseline_final_chunk_ids": [
+          "0126_000",
+          "0106_002",
+          "0128_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p06",
+      "category": "precise",
+      "query": "联想手机A298t如何恢复出厂设置？",
+      "llm_scores": {
+        "0128_000": 1.0,
+        "0437_000": 0.6,
+        "0431_001": 0.5,
+        "0441_001": 0.5,
+        "0431_000": 0.5,
+        "0441_002": 0.5,
+        "0444_001": 0.5,
+        "0117_000": 0.2,
+        "0441_000": 0.5,
+        "0424_000": 0.3
+      },
+      "missing_scored_ids": [
+        "0432_001"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0128_000",
+          "0437_000",
+          "0431_001",
+          "0441_001",
+          "0431_000",
+          "0432_001",
+          "0441_002",
+          "0444_001",
+          "0117_000",
+          "0441_000",
+          "0424_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0128_000",
+          "0437_000",
+          "0431_000"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0128_000",
+          "0437_000",
+          "0431_001"
+        ],
+        "baseline_final_chunk_ids": [
+          "0128_000",
+          "0437_000",
+          "0431_001"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p07",
+      "category": "precise",
+      "query": "联想智能电视有什么特点？",
+      "llm_scores": {
+        "0160_000": 0.9,
+        "0161_000": 0.6,
+        "0162_000": 0.5,
+        "0182_000": 0.4,
+        "0197_000": 0.3,
+        "0166_000": 0.5,
+        "0179_000": 0.5,
+        "0204_000": 0.3,
+        "0165_000": 0.5
+      },
+      "missing_scored_ids": [
+        "0197_001"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0160_000",
+          "0161_000",
+          "0162_000",
+          "0182_000",
+          "0197_000",
+          "0166_000",
+          "0179_000",
+          "0204_000",
+          "0165_000",
+          "0197_001"
+        ],
+        "llm_top3_chunk_ids": [
+          "0160_000",
+          "0161_000",
+          "0162_000"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0160_000",
+          "0161_000",
+          "0162_000"
+        ],
+        "baseline_final_chunk_ids": [
+          "0160_000",
+          "0161_000",
+          "0182_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p08",
+      "category": "precise",
+      "query": "电视的儿童锁是什么？如何使用？",
+      "llm_scores": {
+        "0180_000": 1.0,
+        "0204_001": 0.2,
+        "0176_000": 0.1,
+        "0197_001": 0.4,
+        "0187_000": 0.0,
+        "0303_000": 0.0,
+        "0204_002": 0.2,
+        "0233_000": 0.0,
+        "0201_000": 0.0,
+        "0160_000": 0.3,
+        "0182_000": 0.0
+      },
+      "missing_scored_ids": [
+        "0164_000"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0180_000",
+          "0204_001",
+          "0176_000",
+          "0197_001",
+          "0187_000",
+          "0164_000",
+          "0303_000",
+          "0204_002",
+          "0233_000",
+          "0201_000",
+          "0160_000",
+          "0182_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0180_000",
+          "0197_001",
+          "0160_000"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0180_000",
+          "0197_001",
+          "0160_000"
+        ],
+        "baseline_final_chunk_ids": [
+          "0180_000",
+          "0204_001",
+          "0176_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p09",
+      "category": "precise",
+      "query": "智能电视遥控器比较费电怎么办？",
+      "llm_scores": {
+        "0184_000": 0.95,
+        "0197_001": 0.4,
+        "0205_000": 0.3,
+        "0193_000": 0.0,
+        "0194_000": 0.0,
+        "0178_000": 0.4,
+        "0192_000": 0.0,
+        "0187_000": 0.0,
+        "0170_000": 0.3,
+        "0204_001": 0.0,
+        "0160_000": 0.3
+      },
+      "missing_scored_ids": [],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0184_000",
+          "0197_001",
+          "0205_000",
+          "0193_000",
+          "0194_000",
+          "0178_000",
+          "0192_000",
+          "0187_000",
+          "0170_000",
+          "0204_001",
+          "0160_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0184_000",
+          "0178_000",
+          "0197_001"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0184_000",
+          "0197_001",
+          "0178_000"
+        ],
+        "baseline_final_chunk_ids": [
+          "0184_000",
+          "0197_001",
+          "0205_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "p10",
+      "category": "precise",
+      "query": "如何区分USB3.0和USB2.0接口？",
+      "llm_scores": {
+        "0230_000": 1.0,
+        "0081_001": 0.6,
+        "0300_000": 0.3,
+        "0340_000": 0.2,
+        "0081_000": 0.5,
+        "0397_000": 0.4,
+        "0187_000": 0.3,
+        "0006_002": 0.0,
+        "0803_000": 0.2,
+        "0391_000": 0.0,
+        "0993_000": 0.1
+      },
+      "missing_scored_ids": [
+        "0971_000"
+      ],
+      "baseline": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "llm_diverse_top3": {
+        "id_based_context_precision": 0.3333333333333333,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0,
+        "document_recall@3": 1.0
+      },
+      "retrieved": {
+        "merged_chunk_ids": [
+          "0230_000",
+          "0081_001",
+          "0300_000",
+          "0340_000",
+          "0081_000",
+          "0397_000",
+          "0187_000",
+          "0971_000",
+          "0006_002",
+          "0803_000",
+          "0391_000",
+          "0993_000"
+        ],
+        "llm_top3_chunk_ids": [
+          "0230_000",
+          "0081_001",
+          "0081_000"
+        ],
+        "llm_diverse_top3_chunk_ids": [
+          "0230_000",
+          "0081_001",
+          "0397_000"
+        ],
+        "baseline_final_chunk_ids": [
+          "0230_000",
+          "0081_001",
+          "0300_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    }
+  ]
+}

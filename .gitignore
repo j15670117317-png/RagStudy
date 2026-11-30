@@ -1,0 +1,36 @@
+# ========== 密钥 / 环境配置（绝对不能推）==========
+.env
+.env.*
+!.env.example
+
+# ========== Python 运行产物 ==========
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ========== IDE / 系统文件 ==========
+.idea/
+.vscode/
+.DS_Store
+
+# ========== 向量库 / 大二进制（可再生，不推）==========
+chroma_kb/
+*.faiss
+*.index
+*.sqlite3
+
+# ========== 爬取的第三方知识库原文（版权风险，不推）==========
+data/crawl/
+
+# ========== 缓存 / 日志 ==========
+logs/
+*.log
+retrieval_eval_ragas/reports/.llm_rerank_cache.json
+

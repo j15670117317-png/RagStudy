@@ -1,0 +1,361 @@
+{
+  "experiment_id": "rerank=1_diversity=0_judge=1",
+  "ragas_version_target": "0.4.3",
+  "ranking_strategy": "similarity_score_desc",
+  "final_top_k": 3,
+  "summary": {
+    "total_executed_cases": 4,
+    "rerank_applied_cases": 4,
+    "vector_id_recall@10": 1.0,
+    "vector_id_precision@10": 0.225,
+    "title_id_recall@5": 1.0,
+    "title_id_precision@5": 0.45,
+    "merged_candidate_id_recall": 1.0,
+    "final_id_recall@3": 0.9166666666666666,
+    "final_id_precision@3": 0.6666666666666666,
+    "document_id_recall@3": 0.875,
+    "final_hit_rate@3": 1.0,
+    "final_mrr@3": 0.875,
+    "final_ndcg@3": 0.8646967601514731,
+    "vector_only_hits_total": 0,
+    "title_only_hits_total": 0,
+    "overlap_hits_total": 9,
+    "context_relevance_mean": 0.875,
+    "answer_relevancy_score": 0.84073933244688,
+    "faithfulness_score": 0.7363365800865801,
+    "latency_ms_mean": 5902.584145980654,
+    "latency_ms_p50": 5682.939708494814,
+    "latency_ms_p95": 7245.262074912897,
+    "latency_ms_max": 7488.742249959614
+  },
+  "cases": [
+    {
+      "query_id": "s03",
+      "category": "synonym",
+      "query": "宽带拨号上网很慢、ADSL 频繁掉线，分别怎么排查解决？",
+      "annotation_status": "已复核",
+      "vector": {
+        "id_based_context_precision": 0.3,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.6,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.3,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 3,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 0.6666666666666666,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 0.7653606369886218
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 0.5,
+        "retrieved_document_ids": [
+          "0055"
+        ]
+      },
+      "final_top_similarity_score": 0.9970412850379944,
+      "latency_ms": 5500.33833400812,
+      "rerank_applied": true,
+      "context_relevance_score": 0.5,
+      "faithfulness_score": 0.7916666666666666,
+      "answer_relevancy_score": 0.867282952792774,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000",
+          "0057_000",
+          "0055_003",
+          "0644_000",
+          "0054_000",
+          "0346_000",
+          "0054_001",
+          "0346_003"
+        ],
+        "title_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000",
+          "0057_000",
+          "0055_003"
+        ],
+        "merged_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000",
+          "0057_000",
+          "0055_003",
+          "0644_000",
+          "0054_000",
+          "0346_000",
+          "0054_001",
+          "0346_003"
+        ],
+        "final_chunk_ids": [
+          "0055_001",
+          "0055_002",
+          "0055_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": [
+        "0057_000"
+      ]
+    },
+    {
+      "query_id": "f13",
+      "category": "symptom",
+      "query": "电脑经常死机",
+      "annotation_status": "已复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 0.5,
+        "ndcg@3": 0.6934264036172708
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0384"
+        ]
+      },
+      "final_top_similarity_score": 0.9781323671340942,
+      "latency_ms": 5865.541082981508,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.5757575757575758,
+      "answer_relevancy_score": 0.7628319012269186,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0384_001",
+          "0384_000",
+          "0384_002",
+          "0384_003",
+          "0693_001",
+          "0440_002",
+          "0440_001",
+          "0055_003",
+          "0693_003",
+          "0383_000"
+        ],
+        "title_chunk_ids": [
+          "0384_001",
+          "0384_003",
+          "0384_002",
+          "0384_000",
+          "0383_000"
+        ],
+        "merged_chunk_ids": [
+          "0384_001",
+          "0384_000",
+          "0384_002",
+          "0384_003",
+          "0693_001",
+          "0440_002",
+          "0440_001",
+          "0055_003",
+          "0693_003",
+          "0383_000"
+        ],
+        "final_chunk_ids": [
+          "0384_000",
+          "0384_001",
+          "0384_002"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "c09",
+      "category": "cross_document",
+      "query": "怎么给分区或U盘分配盘符？XP下U盘插上没盘符怎么解决？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0586",
+          "0231"
+        ]
+      },
+      "final_top_similarity_score": 0.9942722320556641,
+      "latency_ms": 7488.742249959614,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.8636363636363636,
+      "answer_relevancy_score": 0.8767839823761338,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001",
+          "0985_002",
+          "0985_000",
+          "0275_001",
+          "0006_002",
+          "0238_001"
+        ],
+        "title_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001"
+        ],
+        "merged_chunk_ids": [
+          "0231_000",
+          "0231_001",
+          "0231_002",
+          "0586_000",
+          "0985_001",
+          "0985_002",
+          "0985_000",
+          "0275_001",
+          "0006_002",
+          "0238_001"
+        ],
+        "final_chunk_ids": [
+          "0586_000",
+          "0231_001",
+          "0231_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    },
+    {
+      "query_id": "c12",
+      "category": "cross_document",
+      "query": "笔记本的前置麦克风和后置麦克风分别怎么启用？",
+      "annotation_status": "待人工复核",
+      "vector": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0
+      },
+      "title": {
+        "id_based_context_precision": 0.4,
+        "id_based_context_recall": 1.0
+      },
+      "fusion": {
+        "id_based_context_precision": 0.2,
+        "id_based_context_recall": 1.0,
+        "vector_only_hits": 0,
+        "title_only_hits": 0,
+        "overlap_hits": 2,
+        "candidate_union_recall": 1.0
+      },
+      "final": {
+        "id_based_context_precision": 0.6666666666666666,
+        "id_based_context_recall": 1.0,
+        "hit_rate@3": 1,
+        "mrr@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "document": {
+        "id_based_context_precision": 1.0,
+        "id_based_context_recall": 1.0,
+        "retrieved_document_ids": [
+          "0389",
+          "0379"
+        ]
+      },
+      "final_top_similarity_score": 0.9974954128265381,
+      "latency_ms": 4755.714916973375,
+      "rerank_applied": true,
+      "context_relevance_score": 1.0,
+      "faithfulness_score": 0.7142857142857143,
+      "answer_relevancy_score": 0.8560584933916938,
+      "retrieved": {
+        "vector_chunk_ids": [
+          "0379_000",
+          "0389_001",
+          "0389_000",
+          "0391_000",
+          "0372_000",
+          "0409_001",
+          "0409_002",
+          "0409_000",
+          "0409_003",
+          "0399_000"
+        ],
+        "title_chunk_ids": [
+          "0389_001",
+          "0379_000",
+          "0389_000",
+          "0391_000",
+          "0409_002"
+        ],
+        "merged_chunk_ids": [
+          "0379_000",
+          "0389_001",
+          "0389_000",
+          "0391_000",
+          "0372_000",
+          "0409_001",
+          "0409_002",
+          "0409_000",
+          "0409_003",
+          "0399_000"
+        ],
+        "final_chunk_ids": [
+          "0389_001",
+          "0379_000",
+          "0389_000"
+        ]
+      },
+      "missed_relevant_chunk_ids": []
+    }
+  ]
+}

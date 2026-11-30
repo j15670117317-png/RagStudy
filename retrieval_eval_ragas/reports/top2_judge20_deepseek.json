@@ -1,0 +1,273 @@
+{
+  "experiment_id": "top2_diversity0_judge_DeepSeek-V4-Pro",
+  "judge_model": "deepseek-ai/DeepSeek-V4-Pro",
+  "gen_model": "Qwen/Qwen3-32B",
+  "judge20_top2": [
+    {
+      "query_id": "p03",
+      "category": "precise",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8213742481348056,
+      "chunk_ids": [
+        "0428_001",
+        "0153_000"
+      ],
+      "latency_s": 674.2
+    },
+    {
+      "query_id": "p07",
+      "category": "precise",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.9166666666666666,
+      "answer_relevancy": 0.759340532342752,
+      "chunk_ids": [
+        "0164_000",
+        "0160_000"
+      ],
+      "latency_s": 318.1
+    },
+    {
+      "query_id": "p01",
+      "category": "precise",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.7692307692307693,
+      "answer_relevancy": 0.7071436751895656,
+      "chunk_ids": [
+        "0001_000",
+        "0395_001"
+      ],
+      "latency_s": 282.3
+    },
+    {
+      "query_id": "s01",
+      "category": "synonym",
+      "k": 2,
+      "context_relevance": 0.5,
+      "faithfulness": 0.7,
+      "answer_relevancy": 0.7076708611082543,
+      "chunk_ids": [
+        "0032_000",
+        "0033_000"
+      ],
+      "latency_s": 542.1
+    },
+    {
+      "query_id": "s03",
+      "category": "synonym",
+      "k": 2,
+      "context_relevance": 0.5,
+      "faithfulness": 0.723404255319149,
+      "answer_relevancy": 0.8776873758679592,
+      "chunk_ids": [
+        "0055_001",
+        "0055_002"
+      ],
+      "latency_s": 758.6
+    },
+    {
+      "query_id": "s17",
+      "category": "synonym",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9231925409144789,
+      "chunk_ids": [
+        "0332_000",
+        "0309_000"
+      ],
+      "latency_s": 266.8
+    },
+    {
+      "query_id": "s18",
+      "category": "synonym",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.2857142857142857,
+      "answer_relevancy": 0.9873047078104129,
+      "chunk_ids": [
+        "0391_000",
+        "0389_001"
+      ],
+      "latency_s": 292.5
+    },
+    {
+      "query_id": "f04",
+      "category": "symptom",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.17647058823529413,
+      "answer_relevancy": 0.6060098180268995,
+      "chunk_ids": [
+        "0420_002",
+        "0420_001"
+      ],
+      "latency_s": 288.5
+    },
+    {
+      "query_id": "f13",
+      "category": "symptom",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.6428571428571429,
+      "answer_relevancy": 0.7499918925614271,
+      "chunk_ids": [
+        "0384_001",
+        "0384_000"
+      ],
+      "latency_s": 313.7
+    },
+    {
+      "query_id": "f05",
+      "category": "symptom",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.7921382105065771,
+      "chunk_ids": [
+        "0879_000",
+        "0213_001"
+      ],
+      "latency_s": 417.4
+    },
+    {
+      "query_id": "d02",
+      "category": "detail",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.8459600939618985,
+      "chunk_ids": [
+        "0054_003",
+        "0054_002"
+      ],
+      "latency_s": 203.3
+    },
+    {
+      "query_id": "d18",
+      "category": "detail",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.8522531733395896,
+      "chunk_ids": [
+        "0319_002",
+        "0319_001"
+      ],
+      "latency_s": 692.9
+    },
+    {
+      "query_id": "d17",
+      "category": "detail",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.8,
+      "answer_relevancy": 0.9824444718677423,
+      "chunk_ids": [
+        "0284_001",
+        "0284_003"
+      ],
+      "latency_s": 582.4
+    },
+    {
+      "query_id": "c09",
+      "category": "cross_document",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.96,
+      "answer_relevancy": 0.8210438542834492,
+      "chunk_ids": [
+        "0586_000",
+        "0231_001"
+      ],
+      "latency_s": 709.9
+    },
+    {
+      "query_id": "c12",
+      "category": "cross_document",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.7647058823529411,
+      "answer_relevancy": 0.8646149357185187,
+      "chunk_ids": [
+        "0389_001",
+        "0379_000"
+      ],
+      "latency_s": 1134.5
+    },
+    {
+      "query_id": "h10",
+      "category": "hard",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.7777777777777778,
+      "answer_relevancy": 0.49916886243042,
+      "chunk_ids": [
+        "0073_000",
+        "0074_001"
+      ],
+      "latency_s": 405.4
+    },
+    {
+      "query_id": "h08",
+      "category": "hard",
+      "k": 2,
+      "context_relevance": 1.0,
+      "faithfulness": 0.4,
+      "answer_relevancy": 0.9164830506649322,
+      "chunk_ids": [
+        "0873_000",
+        "0365_003"
+      ],
+      "latency_s": 348.9
+    },
+    {
+      "query_id": "n18",
+      "category": "no_answer",
+      "k": 2,
+      "context_relevance": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "chunk_ids": [
+        "0518_000",
+        "0395_003"
+      ],
+      "latency_s": 175.8
+    },
+    {
+      "query_id": "n26",
+      "category": "no_answer",
+      "k": 2,
+      "context_relevance": 0.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "chunk_ids": [
+        "0430_002",
+        "0430_001"
+      ],
+      "latency_s": 174.3
+    },
+    {
+      "query_id": "n01",
+      "category": "no_answer",
+      "k": 2,
+      "context_relevance": 0.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0,
+      "chunk_ids": [
+        "0509_000",
+        "0460_001"
+      ],
+      "latency_s": 171.2
+    }
+  ],
+  "summary": {
+    "n_ok": 20,
+    "CR": 0.8,
+    "F": 0.6441747017410346,
+    "A": 0.6856911152364841
+  }
+}
