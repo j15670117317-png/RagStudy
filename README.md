@@ -2,7 +2,7 @@
 
 基于企业知识库 FAQ 的智能客服 RAG 项目：**两路混合召回 → 重排 → 拒答 → 流式生成**，并配套一套 **150 题多级标注评测体系**（ID 指标 + 排序指标 + 跨家族 LLM-as-Judge + 多组消融实验）。
 
-> 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告.md)。
+> 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai生成，供参考).md)。
 
 ---
 
