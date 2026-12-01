@@ -27,7 +27,6 @@ from config.settings import settings
 from services.query_service import QueryService
 # TODO: 修改为你项目中 RetrialService 的真实导入路径。
 # 例如：
-# from services.retrieval.retrieval_service import RetrialService
 from services.retrial_service import RetrialService
 
 from ragas.metrics.collections import AnswerRelevancy, ContextRelevance, Faithfulness

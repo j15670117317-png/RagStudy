@@ -7,11 +7,7 @@ import sys
 import types
 from typing import Iterable, Mapping, Sequence
 
-# ragas 0.4.3（PyPI 最新版）在 ragas/llms/base.py 硬编码导入
-# langchain_community.chat_models.vertexai / llms.VertexAI，
-# 而 langchain-community 0.4+ 已移除 vertexai 模块（迁至 langchain-google-vertexai），
-# 导致 import ragas 直接报 ModuleNotFoundError。本评测只用 ID 指标、不调用 LLM，
-# ragas 引入这两个类仅为 isinstance 检查，注入占位类即可，无需安装 google 依赖。
+
 from langchain_core.language_models import BaseLanguageModel
 
 for _mod_name, _cls_name in [
@@ -24,7 +20,7 @@ for _mod_name, _cls_name in [
         sys.modules[_mod_name] = _mod
 
 try:
-    # Public top-level import in Ragas 0.4.x documentation.
+
     from ragas import SingleTurnSample
 except ImportError:
     # Compatibility fallback for versions exposing it from dataset_schema.

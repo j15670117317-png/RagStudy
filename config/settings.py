@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     TOP_ROUGH: int = 50
     TOP_FINAL: int = 5
 
+    # MinerU config
+    MINERU_API_KEY: str = os.environ.get("MINERU_API_KEY")
+    MINERU_BASE_URL: str = os.environ.get("MINERU_BASE_URL")
     model_config = SettingsConfigDict(
         env_file=os.path.join(_project_root, ".env"),
         env_file_encoding="utf-8",
