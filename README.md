@@ -2,7 +2,7 @@
 
 基于企业知识库 FAQ 的智能客服 RAG 项目：**两路混合召回 → 重排 → 拒答 → 流式生成**，并配套一套 **150 题多级标注评测体系**（ID 指标 + 排序指标 + 跨家族 LLM-as-Judge + 多组消融实验）。
 
-> 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai生成，供参考).md)。
+> 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai根据实验结果生成，提供参考).md)。
 
 ---
 
@@ -135,7 +135,30 @@ python -m pytest retrieval_eval_ragas/test_retrieval_eval.py -q
 
 ---
 
-## 5. 已知局限 / TODO
+## 5. 重构方向： LangGraph 节点架构
+
+> 下面是节点图，作为后续重构目标，**不是当前实现**。思路是把现有直线服务拆成职责单一的节点，用 `state` 在节点间传递数据。
+
+```mermaid
+flowchart TD
+    subgraph IMP["导入流程"]
+        direction TB
+        I0([START]) --> I1["node_entry<br/>文件类型判断"]
+        I1 -->|PDF| I2["node_pdf_to_md<br/>PDF → Markdown"]
+        I1 -->|MD| I3["node_md_img<br/>图片处理"]
+        I1 -->|其它| IE([END])
+        I2 --> I3
+        I3 --> I4["node_document_split<br/>文档切割"]
+        I4 --> I5["node_item_name_recognition<br/>主体识别"]
+        I5 --> I6["node_bge_embedding<br/>向量化"]
+        I6 --> I7["node_import_milvus<br/>向量入库"]
+        I7 --> IE
+    end
+```
+
+---
+
+## 6. 已知局限 / TODO
 
 - **拒答硬负例缺失**：no_answer 均为零词汇重叠的易负例，阈值 0.55 未在硬负例上校准。
 - **数据样本单调**：markdown由于结构清晰特点，检索难度无法覆盖多样性。(目前考虑追加pdf格式文档)
@@ -143,7 +166,7 @@ python -m pytest retrieval_eval_ragas/test_retrieval_eval.py -q
 
 ---
 
-## 6. 声明
+## 7. 声明
 
 - `data/crawl/` 的知识库原文版权归原站点所有，本仓库不提供；仅用于个人学习研究。
 - `.env` 含密钥，不入库。
