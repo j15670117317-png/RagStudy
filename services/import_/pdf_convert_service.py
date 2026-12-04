@@ -1,4 +1,6 @@
 import logging
+import shutil
+import time
 from pathlib import Path
 
 import requests
@@ -8,12 +10,15 @@ from process.import_.state import ImportState
 
 
 
+
+
 def pdf_convert_md(state:ImportState)->ImportState:
     # 1. 获取请求参数并且校验 -> 函数  pdf_path , local_dir
     pdf_path_obj,output_dir_obj = _validate_data_and_path(state)
     # 2. minerU申请解析和文件上传以及轮询获取解析结果
     zip_url = _upload_Pdf_and_parse(pdf_path_obj)
     # 3. 下载并解压md文件以及重命名工作
+    zip_path_obj:Path = _download_and_unzip(zip_url,output_dir_obj,state.get('file_name'))
     # 4. 更新state md_path属性
     return state
 
@@ -102,8 +107,67 @@ def _upload_Pdf_and_parse(pdf_path_obj:Path)->str:
         raise RuntimeError("Error uploading PDF: urls is null")
 
     url = urls[0]
+    with requests.Session() as session:
+        data = pdf_path_obj.read_bytes()
+        session.trust_env = False
+        response = session.put(url=url, data=data)
+        status_code = response.status_code
+        if status_code != 0:
+            logging.error('Error uploading PDF: status_code is {}'.format(status_code))
+            raise RuntimeError('Error uploading PDF: status_code is {}'.format(status_code))
 
+    exact_parse_result_url = f'{settings.MINERU_BASE_URL}/extract-results/batch/{batch_id}'
+    cur_time = time.time()
+    while True:
+        if cur_time - time.time() > 600:
+            logging.error('Get parse result timeout')
+            raise TimeoutError('Get parse result timeout')
+        response = requests.get(url=exact_parse_result_url, headers=header)
+        if response.status_code != 200:
+            if 500<=response.status_code<600:
+                logging.warning('Get parse result exception: {}'.format(response.status_code))
+                time.sleep(5)
+                continue
+            else:
+                logging.error('Get parse result status code exception:{}'.format(response.status_code))
+                raise RuntimeError('Get parse result status code exception:{}'.format(response.status_code))
 
+        response_dict = response.json()
+        code = response_dict.get('code', -1)
+        if code != 0:
+            logging.error('Get parse result exception: {}'.format(response_dict.get('message')))
+            raise RuntimeError('Get parse result exception: {}'.format(response_dict.get('message')))
 
+        data_dict:dict = response_dict.get('data').get('extract_result')[0]
+        data_status = data_dict.get('state')
+
+        if data_status == 'done':
+            full_zip_url = data_dict.get('full_zip_url')
+            logging.info('Get parse result success {}'.format(full_zip_url))
+            return full_zip_url
+        elif data_status == 'failed':
+            logging.error('Get parse result failed')
+            raise RuntimeError('Get parse result failed')
+        else:
+            logging.warning('task is not done,will retry')
+            time.sleep(5)
+            continue
+    return '解析失败'
+
+def _download_and_unzip(zip_url, output_dir_obj,file_name:str)->Path:
+    response = requests.get(url=zip_url)
+
+    if response.status_code != 200:
+        logging.error('Download zip error:{}'.format(response.status_code))
+        raise RuntimeError('Download zip error:{}'.format(response.status_code))
+
+    zip_path_obj:Path = output_dir_obj / f'{file_name}.zip'
+    zip_path_obj.write_bytes(response.content)
+
+    zip_dir_obj = output_dir_obj / file_name
+    if zip_dir_obj.is_dir():
+        shutil.rmtree(zip_dir_obj)
+    zip_dir_obj.mkdir(parents=True, exist_ok=True)
+    shutil.unpack_archive(filename=zip_path_obj,extract_dir=zip_dir_obj)
     pass
 
