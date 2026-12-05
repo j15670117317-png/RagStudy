@@ -1,16 +1,10 @@
 import logging
 import shutil
 import time
-from pathlib import Path
-
 import requests
-
+from pathlib import Path
 from config.settings import settings
 from process.import_.state import ImportState
-
-
-
-
 
 def pdf_convert_md(state:ImportState)->ImportState:
     # 1. 获取请求参数并且校验 -> 函数  pdf_path , local_dir
@@ -20,6 +14,7 @@ def pdf_convert_md(state:ImportState)->ImportState:
     # 3. 下载并解压md文件以及重命名工作
     zip_path_obj:Path = _download_and_unzip(zip_url,output_dir_obj,state.get('file_name'))
     # 4. 更新state md_path属性
+    state['md_path'] = str(zip_path_obj)
     return state
 
 def _validate_data_and_path(state:ImportState)->tuple[Path,Path]:
@@ -42,7 +37,7 @@ def _validate_data_and_path(state:ImportState)->tuple[Path,Path]:
         raise ValueError("PDF path is required")
 
     if not output_dir:
-        output_path = Path(__file__).parents[2] / 'output'
+        output_dir = Path(__file__).parents[2] / 'output'
         logging.warning("Output path is null, using default output directory")
 
     pdf_path_obj:Path = Path(pdf_path)
@@ -112,14 +107,14 @@ def _upload_Pdf_and_parse(pdf_path_obj:Path)->str:
         session.trust_env = False
         response = session.put(url=url, data=data)
         status_code = response.status_code
-        if status_code != 0:
+        if status_code != 200:
             logging.error('Error uploading PDF: status_code is {}'.format(status_code))
             raise RuntimeError('Error uploading PDF: status_code is {}'.format(status_code))
 
     exact_parse_result_url = f'{settings.MINERU_BASE_URL}/extract-results/batch/{batch_id}'
     cur_time = time.time()
     while True:
-        if cur_time - time.time() > 600:
+        if time.time() - cur_time  > 600:
             logging.error('Get parse result timeout')
             raise TimeoutError('Get parse result timeout')
         response = requests.get(url=exact_parse_result_url, headers=header)
@@ -146,8 +141,8 @@ def _upload_Pdf_and_parse(pdf_path_obj:Path)->str:
             logging.info('Get parse result success {}'.format(full_zip_url))
             return full_zip_url
         elif data_status == 'failed':
-            logging.error('Get parse result failed')
-            raise RuntimeError('Get parse result failed')
+            logging.error(f'Get parse result failed：reason{data_dict.get('err_msg')}')
+            raise RuntimeError(f'Get parse result failed：reason{data_dict.get('err_msg')}')
         else:
             logging.warning('task is not done,will retry')
             time.sleep(5)
@@ -169,5 +164,22 @@ def _download_and_unzip(zip_url, output_dir_obj,file_name:str)->Path:
         shutil.rmtree(zip_dir_obj)
     zip_dir_obj.mkdir(parents=True, exist_ok=True)
     shutil.unpack_archive(filename=zip_path_obj,extract_dir=zip_dir_obj)
-    pass
+
+    md_files_list:list[Path] = list(zip_dir_obj.rglob('*.md'))
+
+    if not md_files_list:
+        logging.error('unpack success,but no md file')
+        raise RuntimeError('unpack success,but no md file')
+
+    for md_file in md_files_list:
+        if md_file.stem == file_name:
+            logging.info('md file name:{}'.format(md_file.name))
+            return md_file
+        if md_file.stem == 'full':
+            new_md_file_obj:Path = md_file.rename(md_file.with_name(f'{file_name}.md'))
+            logging.info('md file name:{}'.format(new_md_file_obj.name))
+            return new_md_file_obj
+
+    logging.error('unpack success,but filename exception')
+    raise FileNotFoundError('unpack success,but filename exception')
 

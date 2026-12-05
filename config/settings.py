@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings,SettingsConfigDict
 import os
 
@@ -11,17 +13,14 @@ class Settings(BaseSettings):
     # knowledge/config
     KNOWLEDGE_BASE_URL:str=os.environ.get("KNOWLEDGE_BASE_URL")
 
-    _current_dir = os.path.dirname(os.path.abspath(__file__))
-    # knowledge
-    _project_root = os.path.dirname(_current_dir)
+    PROJECT_ROOT:Path = Path(__file__).parents[1]
     
-    VECTOR_STORE_PATH: str = os.path.join(_project_root, "chroma_kb")
-    
-    # Default directories
-    CRAWL_OUTPUT_DIR: str = os.path.join(_project_root, "data", "crawl")
-    # Using 'data/crawl' as the default location for markdown files
-    MD_FOLDER_PATH: str = CRAWL_OUTPUT_DIR
-    
+    VECTOR_STORE_PATH: Path = PROJECT_ROOT /  "chroma_kb"
+
+    #Data directories configuration
+    DATA_DIR: Path = PROJECT_ROOT / "data"
+    CRAWL_OUTPUT_DIR: Path = DATA_DIR / "crawl"
+    MD_FOLDER_PATH: Path = CRAWL_OUTPUT_DIR
     # Text splitting configuration
     CHUNK_SIZE: int = 3000
     CHUNK_OVERLAP: int = 200
@@ -34,7 +33,7 @@ class Settings(BaseSettings):
     MINERU_API_KEY: str = os.environ.get("MINERU_API_KEY")
     MINERU_BASE_URL: str = os.environ.get("MINERU_BASE_URL")
     model_config = SettingsConfigDict(
-        env_file=os.path.join(_project_root, ".env"),
+        env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",
         extra="ignore"
     )
