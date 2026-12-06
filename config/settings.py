@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     MODEL: str = os.environ.get("MODEL")
     EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL")
     RERANK_MODEL: str = os.environ.get("RERANK_MODEL")
+    VISION_MODEL:str = os.environ.get("VISION_MODEL")
     EVAL_MODEL:str = os.environ.get("EVAL_MODEL")
     # knowledge/config
     KNOWLEDGE_BASE_URL:str=os.environ.get("KNOWLEDGE_BASE_URL")

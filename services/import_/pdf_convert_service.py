@@ -171,6 +171,9 @@ def _download_and_unzip(zip_url, output_dir_obj,file_name:str)->Path:
         logging.error('unpack success,but no md file')
         raise RuntimeError('unpack success,but no md file')
 
+    if zip_path_obj:
+        zip_path_obj.unlink()
+        logging.info('delete zip file:{}'.format(zip_path_obj.name))
     for md_file in md_files_list:
         if md_file.stem == file_name:
             logging.info('md file name:{}'.format(md_file.name))
@@ -179,6 +182,7 @@ def _download_and_unzip(zip_url, output_dir_obj,file_name:str)->Path:
             new_md_file_obj:Path = md_file.rename(md_file.with_name(f'{file_name}.md'))
             logging.info('md file name:{}'.format(new_md_file_obj.name))
             return new_md_file_obj
+
 
     logging.error('unpack success,but filename exception')
     raise FileNotFoundError('unpack success,but filename exception')
