@@ -29,6 +29,7 @@ chroma_kb/
 # ========== 爬取的第三方知识库原文（由于版权原因，不提供o）==========
 data/crawl/
 data/HuaWeiUserGuide/
+output/
 
 # ========== 缓存 / 日志 ==========
 logs/
