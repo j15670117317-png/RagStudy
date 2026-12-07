@@ -7,6 +7,15 @@ from config.settings import settings
 from process.import_.state import ImportState
 
 def pdf_convert_md(state:ImportState)->ImportState:
+    """
+
+    简要概述当前函数的功能：
+        1.首先需要对传入的state参数进行校验，获取pdf的路径和pdf解析后的输出目录参数
+        2.将pdf上传至minerU服务器进行解析，这里采用批次上传，并且轮询获取解析结果
+        3.minerU解析后的结果包含一个url，需要对url进行下载并解压，得到md文件，并且保存在本地
+        4.将md文件的路径保存在state中，以便后续处理
+
+    """
     # 1. 获取请求参数并且校验 -> 函数  pdf_path , local_dir
     pdf_path_obj,output_dir_obj = _validate_data_and_path(state)
     # 2. minerU申请解析和文件上传以及轮询获取解析结果

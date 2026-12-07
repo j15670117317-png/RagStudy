@@ -1,4 +1,4 @@
-from langchain_community.llms import Tongyi
+from langchain_openai import ChatOpenAI
 
 from config.settings import settings
 
@@ -7,10 +7,11 @@ from config.settings import settings
 class ModelProvider:
 
     def vision_model(self):
-        return Tongyi(
+        return ChatOpenAI(
             model=settings.VISION_MODEL,
             api_key=settings.API_KEY,
-            base_url=settings.BASE_URL
+            base_url=settings.BASE_URL,
+            temperature=0
         )
 
 

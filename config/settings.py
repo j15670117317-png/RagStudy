@@ -33,6 +33,13 @@ class Settings(BaseSettings):
     # MinerU config
     MINERU_API_KEY: str = os.environ.get("MINERU_API_KEY")
     MINERU_BASE_URL: str = os.environ.get("MINERU_BASE_URL")
+
+    #MinIO config
+    MINIO_ENDPOINT: str = os.environ.get("MINIO_ENDPOINT")
+    MINIO_ACCESS_KEY: str = os.environ.get("MINIO_ACCESS_KEY")
+    MINIO_SECRET_KEY: str = os.environ.get("MINIO_SECRET_KEY")
+    MINIO_BUCKET_NAME: str = os.environ.get("MINIO_BUCKET_NAME")
+    MINIO_SECURE: bool = os.environ.get("MINIO_SECURE",False)
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",
