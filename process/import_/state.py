@@ -17,6 +17,8 @@ class ImportState(TypedDict):
 
     chunks: list[dict]  # 切块的内容(没有向量)
 
+    item_name:str
+
 graph_default_state:ImportState={
     "import_file_path": "",
     "md_path": None,

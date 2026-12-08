@@ -40,6 +40,12 @@ class Settings(BaseSettings):
     MINIO_SECRET_KEY: str = os.environ.get("MINIO_SECRET_KEY")
     MINIO_BUCKET_NAME: str = os.environ.get("MINIO_BUCKET_NAME")
     MINIO_SECURE: bool = os.environ.get("MINIO_SECURE",False)
+
+    #Milvus config
+    MILVUS_URL: str = os.environ.get("MILVUS_URL")
+    MILVUS_SUBJECT_NAME_COLLECTION: str = os.environ.get("MILVUS_SUBJECT_NAME_COLLECTION")
+    MILVUS_CHUNK_COLLECTION: str = os.environ.get("MILVUS_CHUNK_COLLECTION")
+    EMBEDDING_DIM: int = os.environ.get("EMBEDDING_DIM")
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",

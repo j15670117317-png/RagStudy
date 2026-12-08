@@ -6,6 +6,13 @@ from config.settings import settings
 #由于该项目使用多个模型，所以创建该类来管理模型
 class ModelProvider:
 
+    def llm_model(self):
+        return ChatOpenAI(
+            model=settings.MODEL,
+            api_key=settings.API_KEY,
+            base_url=settings.BASE_URL,
+            temperature=0
+        )
     def vision_model(self):
         return ChatOpenAI(
             model=settings.VISION_MODEL,

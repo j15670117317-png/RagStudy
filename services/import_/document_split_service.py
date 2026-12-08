@@ -23,6 +23,7 @@ def document_split(state:ImportState)->ImportState:
     _backup_chunks(refine_chunks,md_path_obj)
     state['chunks'] = refine_chunks
     return state
+
 def _validate_state(state)->Tuple[Path,str,str]:
     md_content = state.get("md_content", "")
     md_path = state.get('md_path', "")
