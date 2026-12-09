@@ -5,6 +5,17 @@
 > 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai根据实验结果生成，提供参考).md)。
 
 ---
+## 0.目前工作：
+    - [] 重构入库workflow编排(具体节点请查看5.重构方向)
+        - [x] 入口节点：区分 PDF/MD/Other
+        - [x] PDF 转 MD
+        - [x] MD 图片处理
+        - [x] 文档切割
+        - [x] 主体识别
+        - [x] 向量化
+        - [x] 向量入库
+        - [] debug调试，完成收尾工作 
+    - [] 检索workflow编排
 
 ## 1. 检索 / 生成架构
 
