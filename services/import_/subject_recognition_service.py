@@ -31,7 +31,7 @@ def subject_recognition(state:ImportState)->ImportState:
     state['chunks'] = chunks
     _prepare_subject_name_milvus_collection()
     _insert_into_milvus(subject_name, file_title)
-    pass
+    return state
 
 def _validate_data_and_get_chunks(state) -> Tuple[list[dict[str, Any]], str]:
     chunks: list[dict[str, Any]] = state.get("chunks")
@@ -67,13 +67,13 @@ def _call_model_recognition(chunks:list[dict[str, Any]], file_title:str)->str:
 
 def _prepare_subject_name_milvus_collection():
     has_subject_collection = milvus_client.has_collection(
-        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION_NAME
+        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION
     )
 
     if has_subject_collection:
         logging.info("Milvus subject name collection already exists")
         milvus_client.load_collection(
-            collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION_NAME
+            collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION
         )
 
         return
@@ -85,8 +85,8 @@ def _prepare_subject_name_milvus_collection():
 
     collection_schema.add_field(field_name='pk',datatype=DataType.INT64,is_primary=True)
     collection_schema.add_field(field_name='file_title',datatype=DataType.VARCHAR,max_length=100,nullable=True)
-    collection_schema.add_field(field_name='subject_name',datatype=DataType.VARCHAR,max_capacity=100,nullable=True)
-    collection_schema.add_field(field_name='dense_vector',datatype=DataType.FLOAT_VECTOR,dim=settings.VECTOR_DIM)
+    collection_schema.add_field(field_name='subject_name',datatype=DataType.VARCHAR,max_length=100,nullable=True)
+    collection_schema.add_field(field_name='dense_vector',datatype=DataType.FLOAT_VECTOR,dim=settings.EMBEDDING_DIM)
     collection_schema.add_field(field_name='sparse_vector',datatype=DataType.SPARSE_FLOAT_VECTOR)
 
     """
@@ -117,20 +117,20 @@ def _prepare_subject_name_milvus_collection():
     )
 
     milvus_client.create_collection(
-        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION_NAME,
+        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION,
         schema=collection_schema,
         index_params=index_params
     )
 
-    milvus_client.load_collection(collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION_NAME)
-
+    milvus_client.load_collection(collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION)
+#todo 目前只完成了单次插入，咱未支持批量插入
 def _insert_into_milvus(subject_name, file_title):
     embeddings = embedding_function.encode_documents([subject_name])
     dense_vector = embeddings['dense'][0]
-    sparse_vector = embeddings['sparse'][0]
-
+    sparse_vector_raw = embeddings['sparse'][0].tocoo()
+    sparse_vector = {int(i): float(v) for i, v in zip(sparse_vector_raw.coords[0], sparse_vector_raw.data)}
     milvus_client.delete(
-        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION_NAME,
+        collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION,
         filter=f"file_title == '{file_title}'"
     )
 
