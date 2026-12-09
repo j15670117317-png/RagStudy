@@ -11,7 +11,7 @@ def node_pdf_convert_md(state:ImportState)->ImportState:
     return state
 
 if __name__ == '__main__':
-    test_pdf_path = settings.DATA_DIR / 'HuaWeiUserGuide' / 'hak180产品安全手册.pdf'
+    test_pdf_path = settings.DATA_DIR / 'UserGuide' / 'hak180产品安全手册.pdf'
     test_state = create_test_state(
         pdf_path=test_pdf_path,
         output_dir=os.path.join(settings.PROJECT_ROOT, "output"),

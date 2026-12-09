@@ -32,8 +32,6 @@ if __name__ == '__main__':
           "is_pdf_flag": false,
           "chunks": []
         }
-        
-        ✅测试通过
     """
 
     test_pdf_state = create_test_state(
@@ -56,8 +54,6 @@ if __name__ == '__main__':
             "is_pdf_flag": true,
             "chunks": []
         }
-
-        ✅测试通过
     """
 
     test_invalid_state = create_test_state(

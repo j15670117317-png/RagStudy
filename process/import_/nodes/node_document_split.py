@@ -13,7 +13,6 @@ if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     from config.settings import settings
-    from process.import_.nodes.node_md_img_parse import node_md_img_parse
     md_path = os.path.join('output/hak180产品安全手册', 'hak180产品安全手册.md')
 
     state = create_test_state(

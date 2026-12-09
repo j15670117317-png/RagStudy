@@ -210,6 +210,13 @@ def _refine_split_or_merge_chunks(chunks)->list[dict[str,Any]]:
 
     refine_chunks=_short_document_merge(refine_chunks)
 
+    for chunk in refine_chunks:
+        if "parent_title" not in chunk:
+            chunk["parent_title"] = chunk.get("title")
+        if "part" not in chunk:
+            chunk["part"]         = 1
+    return  refine_chunks
+
     return refine_chunks
 
 def _backup_chunks(chunks,chunks_save_path:Path):

@@ -128,7 +128,7 @@ def _summary_images(images_context_info:list[tuple[str, Path, tuple[str, str]]],
     image_summary:dict[str,str] = {}
     for image_name, img_path_obj, image_context in images_context_info:
         #todo RPM限制
-
+        logging.info(f"Processing image: {image_name}")
         image_data_base64 = base64.b64encode(img_path_obj.read_bytes()).decode('utf-8')
         image_mimetype = guess_type(image_name)[0]
         image_summary[img_path_obj.stem] = chain.invoke({
@@ -137,6 +137,7 @@ def _summary_images(images_context_info:list[tuple[str, Path, tuple[str, str]]],
             "image_path": file_name,
             'image_url':f'data:{image_mimetype};base64,{image_data_base64}'
         })
+        logging.info(f"Processing image {image_name} is complete")
     return image_summary
 
 def _upload_minio_return_url(images_context_info:list[tuple[str, Path, tuple[str, str]]],file_name:str)->dict[str,str]:

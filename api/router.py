@@ -1,4 +1,8 @@
 import logging
+
+from process.import_.main_graph import import_graph_app
+from process.import_.state import create_test_state
+
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 import os.path
@@ -27,13 +31,16 @@ async def upload_file(file: UploadFile = File(...)):
 
             temp_file_path = temp_file.name
 
-        chunks_added = await run_in_threadpool(ingestion_processor.ingest,temp_file_path,origin_name=file.filename)
+        test_md_state = create_test_state(
+            import_file_path=temp_file_path
+        )
+        import_graph_app.invoke(test_md_state)
 
         return UploadResponse(
             status="success",
             message="文档上传知识库成功",
             file_name=file.filename,
-            chunks_added=chunks_added
+            chunks_added=1
         )
     except Exception as e:
         logging.exception(f"file {file.filename} load failed")

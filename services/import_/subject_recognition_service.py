@@ -40,7 +40,7 @@ def subject_recognition(state:ImportState)->ImportState:
 
 def _validate_data_and_get_chunks(state) -> Tuple[list[dict[str, Any]], str,Path]:
     chunks: list[dict[str, Any]] = state.get("chunks")
-    file_title = state.get('file_title')
+    file_title = state.get('file_name')
     md_path = state.get('md_path')
     if not chunks:
         logging.error("Chunks are missing")
