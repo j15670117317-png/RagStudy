@@ -20,7 +20,8 @@ def document_split(state:ImportState)->ImportState:
     md_path_obj,md_content,file_title = _validate_state(state)
     chunks:list = _split_document_by_title(md_content,file_title)
     refine_chunks:list = _refine_split_or_merge_chunks(chunks)
-    _backup_chunks(refine_chunks,md_path_obj)
+    chunks_save_path = md_path_obj.parent / 'chunks.json'
+    _backup_chunks(refine_chunks,chunks_save_path)
     state['chunks'] = refine_chunks
     return state
 
@@ -211,7 +212,5 @@ def _refine_split_or_merge_chunks(chunks)->list[dict[str,Any]]:
 
     return refine_chunks
 
-def _backup_chunks(chunks,md_path_obj:Path):
-    md_chunks_path = md_path_obj.parent / 'chunks.json'
-
-    md_chunks_path.write_text(json.dumps(chunks,indent=4,ensure_ascii=False),encoding='utf-8')
+def _backup_chunks(chunks,chunks_save_path:Path):
+    chunks_save_path.write_text(json.dumps(chunks,indent=4,ensure_ascii=False),encoding='utf-8')

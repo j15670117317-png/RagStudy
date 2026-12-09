@@ -177,8 +177,6 @@ def _upload_minio_return_url(images_context_info:list[tuple[str, Path, tuple[str
             logging.error(f"Error occurred when uploading {image_name}: {e}")
     return images_url
 
-
-
 def _replace_md_content(md_content:str, img_summaries:dict[str,str], img_url:dict[str,str])->str:
     for img_name,img_summary in img_summaries.items():
         img_url_str = img_url.get(img_name)
@@ -190,7 +188,6 @@ def _replace_md_content(md_content:str, img_summaries:dict[str,str], img_url:dic
         md_content = image_re.sub(f"![{img_summary}]({img_url_str})", md_content)
 
     return md_content
-
 
 def _backup_md_file(new_md_content:str,md_path_obj:Path)->Path:
     new_md_path_obj:Path = md_path_obj.with_name(f"{md_path_obj.stem}_new.md")

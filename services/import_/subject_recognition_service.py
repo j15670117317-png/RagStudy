@@ -1,7 +1,10 @@
 import logging
+from pathlib import Path
 
 from langchain_openai import OpenAIEmbeddings
 from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+
+from services.import_.document_split_service import _backup_chunks
 
 logging.basicConfig(level=logging.INFO)
 
@@ -23,29 +26,38 @@ embedding_function = BGEM3EmbeddingFunction(
             normalize_embeddings=True  # 模型原生对稠密+稀疏向量做L2归一化
 )
 def subject_recognition(state:ImportState)->ImportState:
-    chunks,file_title = _validate_data_and_get_chunks(state)
+    chunks,file_title,md_path_obj = _validate_data_and_get_chunks(state)
     subject_name:str = _call_model_recognition(chunks, file_title)
     for chunk in chunks:
         chunk['subject_name'] = subject_name
-    state['item_name'] = subject_name
+    state['subject_name'] = subject_name
+    chunks_save_path = md_path_obj.parent / 'chunks_with_subject_name.json'
+    _backup_chunks(chunks, chunks_save_path)
     state['chunks'] = chunks
     _prepare_subject_name_milvus_collection()
     _insert_into_milvus(subject_name, file_title)
     return state
 
-def _validate_data_and_get_chunks(state) -> Tuple[list[dict[str, Any]], str]:
+def _validate_data_and_get_chunks(state) -> Tuple[list[dict[str, Any]], str,Path]:
     chunks: list[dict[str, Any]] = state.get("chunks")
     file_title = state.get('file_title')
-
+    md_path = state.get('md_path')
     if not chunks:
         logging.error("Chunks are missing")
         raise ValueError("Chunks are missing")
+    if not md_path:
+        logging.error('md_path is missing')
+        raise ValueError('md_path is missing')
 
+    md_path_obj = Path(md_path)
+    if not md_path_obj.is_file():
+        logging.error('md_path is not a file, please check the path')
+        raise ValueError('md_path is not a file, please check the path')
     if not file_title:
         logging.error('file_title is missing')
         raise ValueError('file_title is missing')
 
-    return chunks, file_title
+    return chunks, file_title,md_path_obj
 
 def _call_model_recognition(chunks:list[dict[str, Any]], file_title:str)->str:
     llm = model_provider.llm_model()

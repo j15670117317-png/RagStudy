@@ -16,8 +16,8 @@ class ImportState(TypedDict):
     is_pdf_flag: bool  # 是pdf文件
 
     chunks: list[dict]  # 切块的内容(没有向量)
-
-    item_name:str
+    chunks_with_vector: list[dict]  # 切块的内容(有向量)
+    subject_name:str
 
 graph_default_state:ImportState={
     "import_file_path": "",
