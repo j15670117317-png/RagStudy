@@ -23,7 +23,8 @@ ingestion_processor=IngestionProcessor()
 @router.post("/upload",response_model=UploadResponse)
 async def upload_file(file: UploadFile = File(...)):
     try:
-        file_suffix=os.path.splitext(file.filename)[1]
+        file_name = file.filename
+        file_suffix=os.path.splitext(file_name)[1]
         temp_file_path = ""
         async with aiofiles.tempfile.NamedTemporaryFile(delete=False,suffix=file_suffix) as temp_file:
             while content:=await file.read(1024*1024):
@@ -32,7 +33,8 @@ async def upload_file(file: UploadFile = File(...)):
             temp_file_path = temp_file.name
 
         test_md_state = create_test_state(
-            import_file_path=temp_file_path
+            import_file_path=temp_file_path,
+            file_name=file_name
         )
         import_graph_app.invoke(test_md_state)
 

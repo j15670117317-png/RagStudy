@@ -5,6 +5,7 @@ from langchain_openai import OpenAIEmbeddings
 from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
 from services.import_.document_split_service import _backup_chunks
+from utils.rpm_limit_utils import rpm_limit
 
 logging.basicConfig(level=logging.INFO)
 
@@ -68,7 +69,6 @@ def _call_model_recognition(chunks:list[dict[str, Any]], file_title:str)->str:
     prompt = load_prompt("subject_recognition")
 
     chain = prompt | llm | StrOutputParser()
-
     subject_name = chain.invoke({"context": context, "file_title": file_title})
     #todo 兜底机制优化
     if not subject_name:

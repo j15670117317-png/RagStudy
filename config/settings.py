@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     MILVUS_SUBJECT_NAME_COLLECTION: str = os.environ.get("MILVUS_SUBJECT_NAME_COLLECTION")
     MILVUS_CHUNK_COLLECTION: str = os.environ.get("MILVUS_CHUNK_COLLECTION")
     EMBEDDING_DIM: int = os.environ.get("EMBEDDING_DIM")
+
+    #Mongdb config
+    MONGODB_URL:str = os.environ.get("MONGODB_URL")
+    MONGO_DB_NAME:str = os.environ.get('MONGO_DB_NAME')
+    MONGO_CHAT_COLLECTION:str = os.environ.get('MONGO_CHAT_COLLECTION')
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",

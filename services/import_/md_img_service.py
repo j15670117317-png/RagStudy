@@ -1,5 +1,8 @@
 import base64
 import logging
+
+from utils.rpm_limit_utils import rpm_limit
+
 logging.basicConfig(level=logging.INFO,format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 import re
 from mimetypes import guess_type
@@ -127,7 +130,7 @@ def _summary_images(images_context_info:list[tuple[str, Path, tuple[str, str]]],
 
     image_summary:dict[str,str] = {}
     for image_name, img_path_obj, image_context in images_context_info:
-        #todo RPM限制
+        rpm_limit(windows_size=1000,windows_second=60)
         logging.info(f"Processing image: {image_name}")
         image_data_base64 = base64.b64encode(img_path_obj.read_bytes()).decode('utf-8')
         image_mimetype = guess_type(image_name)[0]
