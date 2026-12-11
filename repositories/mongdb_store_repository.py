@@ -1,8 +1,10 @@
 import logging
+import time
 from typing import Any
 from bson import ObjectId
 from pymongo import MongoClient
 from config.settings import settings
+from schemas.ChatMessageSchema import ChatMessageSchema
 
 
 class MongoDBStoreRepository:
@@ -27,16 +29,18 @@ class MongoDBStoreRepository:
             logging.error('Failed getting recent chat message:{e}')
             raise
 
-    def save_chat_message(self, message:dict[str,Any],message_id:ObjectId):
+    def save_chat_message(self, message:ChatMessageSchema,message_id:ObjectId=None):
+        if message.time_stamp is None:
+            message.time_stamp = time.time()
         try:
             if message_id:
                 self.chat_collection.update_one(
                     filter={'_id': message_id},
-                    update={'$set': message}
+                    update={'$set': dict(message)}
                 )
                 return message
             else:
-                insert_data = self.chat_collection.insert_one(message)
+                insert_data = self.chat_collection.insert_one(message.model_dump())
                 return ObjectId(insert_data.inserted_id)
         except Exception as e:
             logging.error(f'Failed saving chat message: {e}')

@@ -5,10 +5,8 @@ from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
 from config.settings import settings
 from process.import_.state import ImportState
+from utils.milvus_utils import get_milvus_client
 
-milvus_client = MilvusClient(
-    uri=settings.MILVUS_URL
-)
 embedding_function = BGEM3EmbeddingFunction(
             model_name=settings.EMBEDDING_MODEL,
             device='cpu',
@@ -32,6 +30,7 @@ def _validate_data_chunks(state:ImportState)->list:
 
 
 def _prepare_subject_name_milvus_collection():
+    milvus_client = get_milvus_client()
     has_chunks_collection = milvus_client.has_collection(
         collection_name=settings.MILVUS_CHUNK_COLLECTION
     )
@@ -66,7 +65,7 @@ def _prepare_subject_name_milvus_collection():
         field_name="dense_vector",  # Name of the vector field to be indexed
         index_name='dense_index',  # Name of the index to create
         index_type="HNSW",  # Type of the index to create
-        metric_type="L2",  # Metric type used to measure similarity
+        metric_type="COSINE",  # Metric type used to measure similarity
         params={
             "M": 64,  # Maximum number of neighbors each node can connect to in the graph
             "efConstruction": 100  # Number of candidate neighbors considered for connection during index construction
@@ -98,6 +97,7 @@ def _prepare_subject_name_milvus_collection():
 
 # todo 目前只完成了单次插入，咱未支持批量插入
 def _insert_into_milvus(chunks:list):
+    milvus_client = get_milvus_client()
     file_title = chunks[0].get('file_title')
     milvus_client.delete(
         collection_name=settings.MILVUS_CHUNK_COLLECTION,

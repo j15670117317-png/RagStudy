@@ -113,7 +113,7 @@ def _prepare_subject_name_milvus_collection():
         field_name="dense_vector",  # Name of the vector field to be indexed
         index_name='dense_index',# Name of the index to create
         index_type="HNSW",  # Type of the index to create
-        metric_type="L2",  # Metric type used to measure similarity
+        metric_type="COSINE",  # Metric type used to measure similarity
         params={
             "M": 64,  # Maximum number of neighbors each node can connect to in the graph
             "efConstruction": 100  # Number of candidate neighbors considered for connection during index construction

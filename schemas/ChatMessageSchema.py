@@ -7,6 +7,9 @@ from pydantic import BaseModel
 class ChatMessageSchema(BaseModel):
     session_id: str
     text: str
-    time_stamp: float
     role: str
+    subject_names: list[str]
+    rewrite_query: str
+    time_stamp: float | None = None
+
 
