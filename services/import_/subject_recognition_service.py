@@ -5,6 +5,8 @@ from langchain_openai import OpenAIEmbeddings
 from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
 from services.import_.document_split_service import _backup_chunks
+from utils.embedding_utils import generate_embedding
+from utils.milvus_utils import get_milvus_client
 from utils.rpm_limit_utils import rpm_limit
 
 logging.basicConfig(level=logging.INFO)
@@ -17,15 +19,6 @@ from utils.load_prompt import load_prompt
 from pymilvus import MilvusClient, DataType
 from config.settings import settings
 
-milvus_client = MilvusClient(
-    uri=settings.MILVUS_URL
-)
-embedding_function = BGEM3EmbeddingFunction(
-            model_name=settings.EMBEDDING_MODEL,
-            device='cpu',
-            use_fp16=False,
-            normalize_embeddings=True  # 模型原生对稠密+稀疏向量做L2归一化
-)
 def subject_recognition(state:ImportState)->ImportState:
     chunks,file_title,md_path_obj = _validate_data_and_get_chunks(state)
     subject_name:str = _call_model_recognition(chunks, file_title)
@@ -78,6 +71,7 @@ def _call_model_recognition(chunks:list[dict[str, Any]], file_title:str)->str:
     return subject_name
 
 def _prepare_subject_name_milvus_collection():
+    milvus_client = get_milvus_client()
     has_subject_collection = milvus_client.has_collection(
         collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION
     )
@@ -135,12 +129,13 @@ def _prepare_subject_name_milvus_collection():
     )
 
     milvus_client.load_collection(collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION)
-#todo 目前只完成了单次插入，咱未支持批量插入
+
 def _insert_into_milvus(subject_name, file_title):
-    embeddings = embedding_function.encode_documents([subject_name])
+    milvus_client = get_milvus_client()
+    embeddings = generate_embedding([subject_name])
     dense_vector = embeddings['dense'][0]
-    sparse_vector_raw = embeddings['sparse'][0].tocoo()
-    sparse_vector = {int(i): float(v) for i, v in zip(sparse_vector_raw.coords[0], sparse_vector_raw.data)}
+    sparse_vector = embeddings['sparse'][0]
+
     milvus_client.delete(
         collection_name=settings.MILVUS_SUBJECT_NAME_COLLECTION,
         filter=f"file_title == '{file_title}'"

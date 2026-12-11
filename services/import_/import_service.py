@@ -7,12 +7,6 @@ from config.settings import settings
 from process.import_.state import ImportState
 from utils.milvus_utils import get_milvus_client
 
-embedding_function = BGEM3EmbeddingFunction(
-            model_name=settings.EMBEDDING_MODEL,
-            device='cpu',
-            use_fp16=False,
-            normalize_embeddings=True  # 模型原生对稠密+稀疏向量做L2归一化
-)
 def ingestion(state:ImportState)->ImportState:
     chunks = _validate_data_chunks(state)
     _prepare_subject_name_milvus_collection()

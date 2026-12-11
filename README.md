@@ -5,8 +5,32 @@
 > 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai根据实验结果生成，提供参考).md)。
 
 ---
+
+流程图:
+```mermaid
+flowchart TD
+    START((START))
+    ENTRY["文件入口与类型识别<br/>node_entry"]
+    FILE_TYPE{"文件类型"}
+
+    START --> ENTRY
+    ENTRY --> FILE_TYPE
+
+    FILE_TYPE -->|"Markdown"| MD_IMAGE["Markdown 图片处理<br/>node_md_img_parse"]
+    FILE_TYPE -->|"PDF"| PDF_TO_MD["PDF 转 Markdown<br/>node_pdf_convert_md"]
+    FILE_TYPE -->|"不支持的类型"| INVALID_END((END))
+
+    PDF_TO_MD --> MD_IMAGE
+
+    MD_IMAGE --> SPLIT["文档切块<br/>node_document_split"]
+    SPLIT --> SUBJECT["主体名称识别<br/>node_subject_recognition"]
+    SUBJECT --> EMBEDDING["生成文本向量<br/>node_embedding"]
+    EMBEDDING --> MILVUS["写入 Milvus<br/>node_import_milvus"]
+    MILVUS --> END_NODE((END))
+    end
+```
 ## 0.目前工作：
-- [ ] 重构入库workflow编排(具体节点请查看5.重构方向)
+- [x] 重构入库workflow编排(具体节点请查看5.重构方向)
   - [x] 入口节点：区分 PDF/MD/Other
   - [x] PDF 转 MD
   - [x] MD 图片处理
@@ -14,11 +38,12 @@
   - [x] 主体识别
   - [x] 向量化
   - [x] 向量入库
-  - [ ] debug调试，完成收尾工作 
+  - [x] debug调试，完成收尾工作 
     - [x] rpm
-    - [ ] 批量入库
-- [ ] 检索workflow编排
+    - [x] 批量入库
+- [ ] 重构检索workflow编排
   - [x] 准备工作：构造mongoDB，存放最近聊天记录
+  - [x] 意图识别节点
   - 
 
 ## 1. 检索 / 生成架构
