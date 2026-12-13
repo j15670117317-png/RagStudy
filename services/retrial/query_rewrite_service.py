@@ -143,7 +143,7 @@ def _write_into_state(confidence_list,state,rewritten_query):
 
     if confirmed_list:
         state['subject_names'] = confirmed_list
-        state['rewritten_query'] = rewritten_query
+        state['rewrite_query'] = rewritten_query
         return
     if optional_list:
         state['answer'] = f'当前识别的主体可能有多个，请您确定一下，再次发起请求。识别主体：{optional_list}'

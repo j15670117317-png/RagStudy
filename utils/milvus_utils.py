@@ -20,7 +20,7 @@ def get_milvus_client():
         logging.error(f'Failed to connect Milvus:{e}')
         raise
 
-def create_hybrid_search_requests(dense_vector,sparse_vector,dense_params = None,sparse_params = None,limit=5):
+def create_hybrid_search_requests(dense_vector,sparse_vector,expr=None,dense_params = None,sparse_params = None,limit=5):
 
     if not dense_params:
         dense_params = {"metric_type": 'COSINE'}
@@ -31,7 +31,8 @@ def create_hybrid_search_requests(dense_vector,sparse_vector,dense_params = None
         "data": [dense_vector],
         "anns_field": "dense_vector",
         "param": dense_params,
-        "limit": limit
+        "limit": limit,
+        'expr':expr
     }
     request_1 = AnnSearchRequest(**search_param_1)
 
@@ -40,7 +41,8 @@ def create_hybrid_search_requests(dense_vector,sparse_vector,dense_params = None
         "data": [sparse_vector],
         "anns_field": "sparse_vector",
         "param":sparse_params,
-        "limit": limit
+        "limit": limit,
+        'expr': expr
     }
     request_2 = AnnSearchRequest(**search_param_2)
 

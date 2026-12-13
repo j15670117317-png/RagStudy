@@ -42,7 +42,7 @@ def _prepare_subject_name_milvus_collection():
         enable_dynamic_field=True,
     )
 
-    collection_schema.add_field(field_name='pk', datatype=DataType.INT64, is_primary=True)
+    collection_schema.add_field(field_name='chunk_id', datatype=DataType.INT64, is_primary=True)
 
     collection_schema.add_field(field_name='file_title', datatype=DataType.VARCHAR, max_length=100, nullable=True)
     collection_schema.add_field(field_name='subject_name', datatype=DataType.VARCHAR, max_length=100, nullable=True)

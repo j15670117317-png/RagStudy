@@ -27,7 +27,6 @@ flowchart TD
     SUBJECT --> EMBEDDING["生成文本向量<br/>node_embedding"]
     EMBEDDING --> MILVUS["写入 Milvus<br/>node_import_milvus"]
     MILVUS --> END_NODE((END))
-    end
 ```
 ## 0.目前工作：
 - [x] 重构入库workflow编排(具体节点请查看5.重构方向)
