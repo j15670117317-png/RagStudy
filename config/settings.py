@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     MONGODB_URL:str = os.environ.get("MONGODB_URL")
     MONGO_DB_NAME:str = os.environ.get('MONGO_DB_NAME')
     MONGO_CHAT_COLLECTION:str = os.environ.get('MONGO_CHAT_COLLECTION')
+
+    AL_BAILIAN_API_KEY:str = os.environ.get("AL_BAILIAN_API_KEY")
+    AL_BAILIAN_BASE_URL: str = os.environ.get("AL_BAILIAN_BASE_URL")
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",

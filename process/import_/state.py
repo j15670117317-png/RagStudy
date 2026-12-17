@@ -28,7 +28,9 @@ graph_default_state:ImportState={
     "md_content": "",
     "is_md_flag": False,
     "is_pdf_flag": False,
-    "chunks": []
+    "chunks": [],
+    "chunks_with_vector": [],
+    "subject_name":""
 }
 
 def create_test_state(**kwargs)->ImportState:

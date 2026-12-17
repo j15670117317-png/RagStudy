@@ -79,5 +79,5 @@ def hyde_query(state:QueryState)->QueryState:
     hyde_document = _rewrite_generate_hyde(rewrite_query)
     hyde_result = _search_chunks_by_hyde(rewrite_query,subject_names,hyde_document)
     norm_chunks = _normalize_result(hyde_result)
-    state['embedding_query_result'] = norm_chunks
+    state['hyde_query_result'] = norm_chunks
     return state
