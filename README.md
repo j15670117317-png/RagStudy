@@ -96,7 +96,7 @@ python -m pip install langgraph 'pymilvus[model]' FlagEmbedding pymongo minio ai
 cp -n .env.example .env
 ```
 
-[环境变量模板](.env.example) 只覆盖部分配置。请对照 [Settings](config/settings.py) 补齐下表中的变量，已有的 `.env` 会保留。
+已有的 `.env` 会保留。请对照[环境变量模板](.env.example)和 [Settings](config/settings.py) 核对模型、服务地址与阈值。仅在本地 `.env` 中填写密钥和百炼 MCP 服务地址。
 
 <details>
 <summary><strong>展开查看配置清单</strong></summary>
@@ -104,7 +104,7 @@ cp -n .env.example .env
 | 模块 | 环境变量 |
 | --- | --- |
 | 生成与视觉模型 | `API_KEY`、`BASE_URL`、`MODEL`、`VISION_MODEL` |
-| 向量与精排模型 | `EMBEDDING_MODEL`、`EMBEDDING_DIM`、`RERANK_MODEL` |
+| 向量与精排模型 | `EMBEDDING_MODEL`、`EMBEDDING_DIM`、`RERANK_MODEL`、`RERANK_MODEL_DEVICES`、`RERANK_MODEL_USE_FP16` |
 | Milvus | `MILVUS_URL`、`MILVUS_SUBJECT_NAME_COLLECTION`、`MILVUS_CHUNK_COLLECTION` |
 | MongoDB | `MONGODB_URL`、`MONGO_DB_NAME`、`MONGO_CHAT_COLLECTION` |
 | PDF 与图片 | `MINERU_API_KEY`、`MINERU_BASE_URL`、`MINIO_ENDPOINT`、`MINIO_ACCESS_KEY`、`MINIO_SECRET_KEY`、`MINIO_BUCKET_NAME`、`MINIO_SECURE` |
@@ -115,9 +115,6 @@ cp -n .env.example .env
 当前向量化使用 BGE-M3，精排使用 FlagReranker。请使用对应加载器支持的模型名或本地路径，并核对 Milvus 集合维度。
 
 </details>
-
-> [!IMPORTANT]
-> [精排加载器](utils/rerank_utils.py) 还会读取 `RERANK_MODEL_DEVICES` 和 `RERANK_MODEL_USE_FP16`。当前 Settings 尚未声明这两个字段，仅在 `.env` 中添加它们仍可能导致精排初始化失败。
 
 ### 2. 导入文档
 

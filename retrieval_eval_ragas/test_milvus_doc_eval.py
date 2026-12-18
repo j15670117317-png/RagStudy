@@ -137,7 +137,7 @@ def report_collector(request):
                 sum(1 for r in no_answer_rows if r["rejected"]) / len(no_answer_rows)
             )
             summary["no_answer_misretrieval_ratio"] = (
-                sum(1 for r in no_answer_rows if r["final_doc_ids"]) / len(no_answer_rows)
+                sum(1 for r in no_answer_rows if r["retrieved_document_ids"]) / len(no_answer_rows)
             )
 
         report = {

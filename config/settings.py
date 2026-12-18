@@ -8,8 +8,14 @@ class Settings(BaseSettings):
     BASE_URL: str = os.environ.get("BASE_URL")
     MODEL: str = os.environ.get("MODEL")
     EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL")
+
     RERANK_MODEL: str = os.environ.get("RERANK_MODEL")
+    RERANK_MODEL_DEVICES: str = os.environ.get("RERANK_MODEL_DEVICES", "cpu")
+    RERANK_MODEL_USE_FP16: bool = os.environ.get("RERANK_MODEL_USE_FP16", False)
+
+
     VISION_MODEL:str = os.environ.get("VISION_MODEL")
+
     EVAL_MODEL:str = os.environ.get("EVAL_MODEL")
     # knowledge/config
     KNOWLEDGE_BASE_URL:str=os.environ.get("KNOWLEDGE_BASE_URL")
