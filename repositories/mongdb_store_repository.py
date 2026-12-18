@@ -26,7 +26,7 @@ class MongoDBStoreRepository:
             cursor = self.chat_collection.find({'session_id':session_id}).sort('time_stamp',-1).limit(limit)
             return list(cursor)
         except Exception as e:
-            logging.error('Failed getting recent chat message:{e}')
+            logging.error(f'Failed getting recent chat message:{e}')
             raise
 
     def save_chat_message(self, message:ChatMessageSchema,message_id:ObjectId=None):

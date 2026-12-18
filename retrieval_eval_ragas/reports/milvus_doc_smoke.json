@@ -1,0 +1,137 @@
+{
+  "experiment_id": "milvus_doc_level_6ff4dbdf",
+  "pipeline": "retrial_graph_app (Milvus, document-level)",
+  "final_top_k": 3,
+  "metric_caveat": "文档级口径；no_answer 用拒答判定而非 cosine 阈值；chunk 级指标不可与旧报告直接比",
+  "summary": {
+    "total_executed_cases": 5,
+    "error_cases": 0,
+    "document_id_recall@3": 0.0,
+    "document_id_precision@3": null,
+    "document_hit_rate@3": 0.0,
+    "document_mrr@3": 0.0,
+    "merged_document_id_recall": 0.0,
+    "latency_ms_mean": 4412.227424792945,
+    "latency_ms_p50": 4614.033208985347,
+    "latency_ms_p95": 5347.411965986248
+  },
+  "cases": [
+    {
+      "query_id": "p01",
+      "category": "precise",
+      "query": "如何使用U盘安装Windows系统？",
+      "document": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0,
+        "hit_rate@3": 0,
+        "mrr@3": 0.0
+      },
+      "merged": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0
+      },
+      "rejected": true,
+      "final_top_score": null,
+      "latency_ms": 4357.478792022448,
+      "error": null,
+      "retrieved_document_ids": [],
+      "missed_relevant_document_ids": [
+        "0001"
+      ]
+    },
+    {
+      "query_id": "p02",
+      "category": "precise",
+      "query": "电脑开不了机（按电源键没反应）、半夜自动开机，分别是什么原因怎么解决？",
+      "document": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0,
+        "hit_rate@3": 0,
+        "mrr@3": 0.0
+      },
+      "merged": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0
+      },
+      "rejected": true,
+      "final_top_score": null,
+      "latency_ms": 4931.039666000288,
+      "error": null,
+      "retrieved_document_ids": [],
+      "missed_relevant_document_ids": [
+        "0004",
+        "0408"
+      ]
+    },
+    {
+      "query_id": "p03",
+      "category": "precise",
+      "query": "手机文件移到外置存储卡、插数据线连电脑当 U 盘，分别怎么操作？",
+      "document": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0,
+        "hit_rate@3": 0,
+        "mrr@3": 0.0
+      },
+      "merged": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0
+      },
+      "rejected": true,
+      "final_top_score": null,
+      "latency_ms": 4614.033208985347,
+      "error": null,
+      "retrieved_document_ids": [],
+      "missed_relevant_document_ids": [
+        "0099",
+        "0153"
+      ]
+    },
+    {
+      "query_id": "p04",
+      "category": "precise",
+      "query": "联想手机查询产品型号的方法是什么？",
+      "document": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0,
+        "hit_rate@3": 0,
+        "mrr@3": 0.0
+      },
+      "merged": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0
+      },
+      "rejected": true,
+      "final_top_score": null,
+      "latency_ms": 5451.505040982738,
+      "error": null,
+      "retrieved_document_ids": [],
+      "missed_relevant_document_ids": [
+        "0103"
+      ]
+    },
+    {
+      "query_id": "p05",
+      "category": "precise",
+      "query": "手机如何恢复已经删除的内置软件？",
+      "document": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0,
+        "hit_rate@3": 0,
+        "mrr@3": 0.0
+      },
+      "merged": {
+        "id_based_context_precision": null,
+        "id_based_context_recall": 0.0
+      },
+      "rejected": true,
+      "final_top_score": null,
+      "latency_ms": 2707.0804159739055,
+      "error": null,
+      "retrieved_document_ids": [],
+      "missed_relevant_document_ids": [
+        "0126"
+      ]
+    }
+  ]
+}

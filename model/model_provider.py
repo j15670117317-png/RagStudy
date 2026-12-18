@@ -8,18 +8,16 @@ class ModelProvider:
 
     def llm_model(self):
         return ChatOpenAI(
-            model=settings.MODEL,
-            api_key=settings.API_KEY,
-            base_url=settings.BASE_URL,
+            model=settings.DASHSCOPE_MODEL,
+            api_key=settings.DASHSCOPE_API_KEY,
+            base_url=settings.DASHSCOPE_BASE_URL,
             temperature=0
         )
     def vision_model(self):
         return ChatOpenAI(
             model=settings.VISION_MODEL,
-            api_key=settings.API_KEY,
-            base_url=settings.BASE_URL,
+            api_key=settings.DASHSCOPE_API_KEY,
+            base_url=settings.DASHSCOPE_BASE_URL,
             temperature=0
         )
-
-
 model_provider = ModelProvider()

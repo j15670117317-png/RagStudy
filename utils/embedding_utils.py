@@ -28,14 +28,18 @@ def get_bge_m3()->BGEM3EmbeddingFunction:
         raise
 
 def generate_embedding(texts:list[str]):
+    global _BGE_M3
+
+    if not _BGE_M3:
+        _BGE_M3 = get_bge_m3()
 
     embedding_list = _BGE_M3.encode_documents(texts)
 
     #稀疏向量是多个文本拼接起来的，所以要逐个文本处理
     process_sparse = []
     for i in range(len(texts)):
-        start = embedding_list['parse'].indptr[i]
-        end = embedding_list['parse'].indptr[i+1]
+        start = embedding_list['sparse'].indptr[i]
+        end = embedding_list['sparse'].indptr[i+1]
 
         sparse_indices = embedding_list['sparse'].indices[start:end].tolist()
         sparse_data = embedding_list['sparse'].data[start:end].tolist()

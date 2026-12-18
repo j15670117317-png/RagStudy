@@ -1,7 +1,9 @@
 import logging
 
 from process.import_.main_graph import import_graph_app
-from process.import_.state import create_test_state
+from process.import_.state import create_test_state, init_import_state
+from process.retrial.main_graph import retrial_graph_app
+from process.retrial.state import graph_default_state, init_retrial_state
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -9,7 +11,6 @@ import os.path
 
 import aiofiles.tempfile
 from fastapi import APIRouter, UploadFile, File, HTTPException
-from starlette.concurrency import run_in_threadpool
 
 from schemas.schemas import UploadResponse, QueryResponse, QueryRequest
 from services.ingestion.ingestion_processor import IngestionProcessor
@@ -32,11 +33,11 @@ async def upload_file(file: UploadFile = File(...)):
 
             temp_file_path = temp_file.name
 
-        test_md_state = create_test_state(
+        init_state = init_import_state(
             import_file_path=temp_file_path,
             file_name=file_name
         )
-        import_graph_app.invoke(test_md_state)
+        import_graph_app.invoke(init_state)
 
         return UploadResponse(
             status="success",
@@ -46,13 +47,14 @@ async def upload_file(file: UploadFile = File(...)):
         )
     except Exception as e:
         logging.exception(f"file {file.filename} load failed")
+        raise HTTPException(status_code=500, detail="文件上传失败")
     finally:
         if temp_file_path and os.path.exists(temp_file_path):
             os.remove(temp_file_path)
             logging.info(f"临时文件:{temp_file_path}已删除...")
 
 @router.post("/query", response_model=QueryResponse, summary="查询知识库")
-async def query(request: QueryRequest):
+def query(request: QueryRequest):
     """
     查询知识库
     Args:
@@ -68,16 +70,16 @@ async def query(request: QueryRequest):
         if not user_question:
             raise HTTPException(status_code=500, detail="查询问题不存在")
 
-        # 2. 调用检索器的检索方法
-        retrieval_context = retrieval_service.retrial(user_question)
+        init_state = init_retrial_state(
+            user_query=user_question,
+            session_id='1234567890'
+        )
 
-        # 3. 调用查询器的查询方法
-        answer = query_service.generate_answer(user_question, retrieval_context)
-
+        processed_state = retrial_graph_app.invoke(init_state)
         # 4. 封装到响应数据模型
         return QueryResponse(
             question=user_question,
-            answer=answer
+            answer=processed_state.get("answer")
         )
     except Exception as e:
         logger.exception(f"调用查询知识库服务失败:原因:{str(e)}")

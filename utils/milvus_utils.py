@@ -49,11 +49,17 @@ def create_hybrid_search_requests(dense_vector,sparse_vector,expr=None,dense_par
     return [request_1,request_2]
 
 def hybrid_search(collection_name,reqs,rerank_weight=(0.5,0.5),norm_score=False,limit=5,output_fields=None,search_params=None):
+
+    global _milvus_client
+
+    if not _milvus_client:
+        _milvus_client = get_milvus_client()
+
     if not output_fields:
         output_fields = ["subject_name"]
     reranker = WeightedRanker(rerank_weight[0],rerank_weight[1],norm_score=norm_score)
     res = _milvus_client.hybrid_search(
-        collection_name="my_collection",
+        collection_name=collection_name,
         reqs=reqs,
         ranker=reranker,
         limit=limit,

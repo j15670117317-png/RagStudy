@@ -13,7 +13,7 @@ from utils.milvus_utils import create_hybrid_search_requests, hybrid_search
 
 def _validate_rewrite_subject(state)->Tuple[str,str]:
     rewrite_query = state.get('rewrite_query')
-    subject_names = state.get('subject')
+    subject_names = state.get('subject_names')
 
     if not rewrite_query:
         logging.error('rewrite_query is required')

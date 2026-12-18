@@ -52,8 +52,20 @@ class Settings(BaseSettings):
     MONGO_DB_NAME:str = os.environ.get('MONGO_DB_NAME')
     MONGO_CHAT_COLLECTION:str = os.environ.get('MONGO_CHAT_COLLECTION')
 
+    #Al Bailian MCP config
     AL_BAILIAN_API_KEY:str = os.environ.get("AL_BAILIAN_API_KEY")
     AL_BAILIAN_BASE_URL: str = os.environ.get("AL_BAILIAN_BASE_URL")
+
+    #Dynamic truncation config
+    MAX_TRUNCATE_LENGTH:int = os.environ.get("MAX_TRUNCATE_LENGTH")
+    MIN_TRUNCATE_LENGTH:int = os.environ.get("MIN_TRUNCATE_LENGTH")
+    TRUNCATE_RATIO:float = os.environ.get("TRUNCATE_RATIO")
+    TRUNCATE_ABS:float = os.environ.get("TRUNCATE_ABS")
+
+    #Dashscope config
+    DASHSCOPE_API_KEY: str = os.environ.get("DASHSCOPE_API_KEY")
+    DASHSCOPE_BASE_URL: str = os.environ.get("DASHSCOPE_BASE_URL")
+    DASHSCOPE_MODEL:str = os.environ.get("DASHSCOPE_MODEL")
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / '.env',
         env_file_encoding="utf-8",

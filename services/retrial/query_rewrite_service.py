@@ -53,9 +53,9 @@ def _return_recent_message(session_id):
 def _extract_subject_and_rewritten_query(user_query, recent_message):
     llm = model_provider.llm_model()
     history_text = ''
-    for message in recent_message:
+    for message in reversed(recent_message):
         if message.get('role') == 'user':
-            history_text += f'当前是用户提问，提问的问题是:{message.get('text')},这次识别的主体是:{message.get('subject_name')},问题重写后是:{message.get('rewrite_query')}\n'
+            history_text += f'当前是用户提问，提问的问题是:{message.get('text')},这次识别的主体是:{message.get('subject_names')},问题重写后是:{message.get('rewrite_query')}\n'
         else:
             history_text += f'当前是助手回答，对于问题:{message.get('rewrite_query')}的回答是:{message.get('text')}'
 
@@ -124,11 +124,11 @@ def _confirmed_judge(milvus_subject_results):
     confirmed_list = []
     optional_list = []
     for subject_name,query_results in milvus_subject_results.items():
-        confirmed_subject_list = [subject.get('subject_name') for subject in query_results if subject.get('score') >= 0.8]
+        confirmed_subject_list = [subject.get('subject_name') for subject in query_results if subject.get('score') >= 0.7]
         if confirmed_subject_list:
             confirmed_list.append(confirmed_subject_list[0])
             continue
-        optional_subject_list = [subject.get('subject_name') for subject in query_results if 0.8> subject.get('score') >= 0.5]
+        optional_subject_list = [subject.get('subject_name') for subject in query_results if 0.7> subject.get('score') >= 0.5]
         if optional_subject_list:
             optional_list.append(optional_subject_list[:3])
             continue

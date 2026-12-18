@@ -1,164 +1,199 @@
-# RagStudy · 多智能体Rag管线
+<div align="center">
 
-基于企业知识库 FAQ 的智能客服 RAG 项目：**两路混合召回 → 重排 → 拒答 → 流式生成**，并配套一套 **150 题多级标注评测体系**（ID 指标 + 排序指标 + 跨家族 LLM-as-Judge + 多组消融实验）。
+# RagStudy
 
-> 关于评测结果，可以参考 [`retrieval_eval_ragas/检索评测总结报告.md`](retrieval_eval_ragas/检索评测总结报告(ai根据实验结果生成，提供参考).md)。
+**基于 LangGraph 的设备手册与 FAQ 问答系统**
 
----
+从 PDF、Markdown 提取图文知识，结合对话上下文、设备型号和多路检索回答技术问题。
 
-流程图:
+![Python](https://img.shields.io/badge/Python-3.12-315D89?style=flat-square)
+![LangGraph](https://img.shields.io/badge/LangGraph-双工作流-11685F?style=flat-square)
+![Milvus](https://img.shields.io/badge/Milvus-混合检索-12699A?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-HTTP_API-087F70?style=flat-square)
+
+[工作流](#工作流) · [快速开始](#快速开始) · [代码导航](#代码导航) · [检索评测](#检索评测) · [重构记录](#重构记录)
+
+</div>
+
+> **“H3C LA2608 怎么恢复出厂设置？”**
+>
+> 用户接着问“那它怎么改密码？”时，系统会读取近期对话，尝试补全“它”指代的设备。型号仍有歧义时，先请用户确认，再检索对应手册。
+
+## 工作流
+
+### 文档入库
+
+PDF 经 MinerU 解析后，与 Markdown 共用同一条处理路径。入库时分别建立**设备名称索引**和**文档切片索引**，供查询时确认型号、检索内容。
+
 ```mermaid
 flowchart TD
-    START((START))
-    ENTRY["文件入口与类型识别<br/>node_entry"]
-    FILE_TYPE{"文件类型"}
-
-    START --> ENTRY
-    ENTRY --> FILE_TYPE
-
-    FILE_TYPE -->|"Markdown"| MD_IMAGE["Markdown 图片处理<br/>node_md_img_parse"]
-    FILE_TYPE -->|"PDF"| PDF_TO_MD["PDF 转 Markdown<br/>node_pdf_convert_md"]
-    FILE_TYPE -->|"不支持的类型"| INVALID_END((END))
-
-    PDF_TO_MD --> MD_IMAGE
-
-    MD_IMAGE --> SPLIT["文档切块<br/>node_document_split"]
-    SPLIT --> SUBJECT["主体名称识别<br/>node_subject_recognition"]
-    SUBJECT --> EMBEDDING["生成文本向量<br/>node_embedding"]
-    EMBEDDING --> MILVUS["写入 Milvus<br/>node_import_milvus"]
-    MILVUS --> END_NODE((END))
-```
-## 0.目前工作：
-- [x] 重构入库workflow编排(具体节点请查看5.重构方向)
-  - [x] 入口节点：区分 PDF/MD/Other
-  - [x] PDF 转 MD
-  - [x] MD 图片处理
-  - [x] 文档切割
-  - [x] 主体识别
-  - [x] 向量化
-  - [x] 向量入库
-  - [x] debug调试，完成收尾工作 
-    - [x] rpm
-    - [x] 批量入库
-- [ ] 重构检索workflow编排
-  - [x] 准备工作：构造mongoDB，存放最近聊天记录
-  - [x] 意图识别节点
-  - [x] 向量召回
-  - [x] 重写召回
-  - [x] web召回
-  - [x] 召回rrf融合
-
-## 1. 检索 / 生成架构
-
-```
-用户query
-   │
-   ├─① 向量召回  chroma similarity_search_by_vector(top10) + sklearn cosine 重打分
-   ├─② 标题召回  Jaccard(字符+jieba词) 粗排 top50 → embedding 精排 top5
-   │
-   ▼
- chunk_ids union 去重（合并候选池）
-   │
-   ▼
- ③ 精排  Qwen3-Reranker-8B（覆盖 similarity_score，原 cosine 存 pre_rerank_score，失败默认降级）
-   │
-   ▼
- ④ 取 top3
-   │
-   ▼
- ⑤ 拒答判断  top1 的 pre_rerank_score < 0.55 → 返回空
-   │
-   ▼
- ⑥ 生成  Qwen3-32B 流式输出答案
+    A{识别文件类型} -->|PDF| B["MinerU · 转为 Markdown"]
+    A -->|Markdown| C["图片摘要与链接替换"]
+    A -->|其他| X([结束])
+    B --> C
+    C --> D["按标题切块 · 拆分长段 · 合并短段"]
+    D --> E["识别文档所属设备"]
+    E --> F["BGE-M3 · 稠密向量与稀疏向量"]
+    F --> G[("Milvus · 文档切片")]
+    E -.-> H[("Milvus · 设备名称")]
+    classDef store fill:#DDF5EE,stroke:#278670,color:#114F43
+    classDef step fill:#EAF2FF,stroke:#658DC7,color:#183965
+    class G,H store
+    class B,C,D,E,F step
 ```
 
-**两级检索缓存**（降低延迟与 embedding 调用成本）：
-- **L1** `EmbeddingLRU`：query 文本 → embedding 的 LRU 缓存，向量路与标题路共用，同 query 只调一次远程 embedding。
-- **L2** `RetrievalCache`：query 向量 → 最终检索结果的 FAISS `IndexFlatIP` 语义缓存（归一化后内积=余弦，阈值 0.95）；淘汰用"重建索引+重编号"而非 `remove_ids`（因为后者会导致索引和doc文档索引不一致）。
+[入库图](process/import_/main_graph.py) · [ImportState](process/import_/state.py) · [节点实现](services/import_/) · [批量导入](cli/import_cli.py)
 
----
+### 检索与回答
 
-## 2. 目录结构
+查询图先判断设备是否明确。确认后，**改写问题检索、HyDE 检索和 Web 搜索**并行执行。下图展示各路数据如何进入最终答案。
 
-```
-knowledge/
-├── api/                  FastAPI 接口层（检索/生成/流式）
-├── cli/                  命令行入口
-├── config/               配置加载（settings，读 .env）
-├── repositories/         向量库仓储（Chroma）
-├── schemas/              数据结构
-├── services/
-│   ├── retrial_service.py    检索主链路（召回/精排/拒答/缓存接入）
-│   ├── query_service.py      生成（LLM 答案）
-│   ├── crawler/              知识库爬虫
-│   └── ingestion/            入库（切块 CHUNK_SPLITTER + 向量化）
-├── utils/
-│   ├── retrieval_cache.py    两级缓存（EmbeddingLRU + RetrievalCache）
-│   └── markdown_utils.py     markdown 元数据收集
-├── retrieval_eval_ragas/     评测体系
-│   ├── datasets/             150 题多级标注评测集
-│   ├── evaluators/           ID 指标 / 排序指标封装（ragas IDBased + 手写 hit/mrr/ndcg）
-│   ├── reports/              各次实验报告（json）
-│   ├── test_retrieval_eval.py  评测主脚本（pytest，env 开关）
-│   └── 检索评测总结报告.md     指标时间线 + 实验对照 + 数据集分析
-├── requirements.txt
-├── setup.py
-├── .env.example          环境变量模板
-└── .gitignore
+```mermaid
+flowchart TD
+    Q([用户提问]) --> R["改写问题 · 识别设备"]
+    M[("MongoDB · 近期对话")] -.-> R
+    R --> D{设备已确认？}
+    D -->|否| C["提示补充或选择型号"]
+    D -->|是| P[并行召回]
+    P --> V["改写问题检索"]
+    P --> H["HyDE 假设文档检索"]
+    P --> W["Web 搜索"]
+    V --> F["RRF · 融合库内候选"]
+    H --> F
+    F --> K["统一精排 · 动态选取 Top-K"]
+    W --> K
+    K --> G["结合证据生成回答"]
+    G --> O([保存对话并返回])
+    C --> O
+    classDef local fill:#EAF2FF,stroke:#658DC7,color:#183965
+    classDef external fill:#FFF2D9,stroke:#BD8427,color:#74480D
+    classDef result fill:#DDF5EE,stroke:#278670,color:#114F43
+    class V,H,F local
+    class W,C external
+    class K,G,O result
 ```
 
----
+| 阶段 | 实现细节 |
+| --- | --- |
+| [混合检索](services/retrial/embedding_query_service.py) | 用 BGE-M3 同时表示语义和词项特征，在 Milvus 中检索相关切片。 |
+| [HyDE](services/retrial/hyde_query_service.py) | 先生成一段假设性回答，用它检索真实文档，补充与用户措辞不同的段落。 |
+| [RRF 融合](services/retrial/rrf_service.py) | 两路库内结果各占 0.5，按切片 ID 合并排名分数，取前 5 条。 |
+| [动态精排](services/retrial/rerank_service.py) | 加入 Web 候选，问题与候选合计超过 512 tokens 时先压缩候选，再根据相邻分数的落差选择返回数量。 |
 
-## 3. 快速开始
+[查询图](process/retrial/main_graph.py) · [QueryState](process/retrial/state.py) · [答案生成](services/retrial/answer_service.py) · [提示词模板](prompt/)
 
-### 3.1 环境
+## 快速开始
 
-- Python 3.11 / 3.12
-- 安装依赖：
-  ```bash
-  pip install -r requirements.txt
-  ```
+在仓库根目录执行以下命令。建议使用 Python 3.12，并准备可访问的 Milvus、MongoDB 和 MinIO 服务。
 
-### 3.2 配置
+### 1. 准备环境
 
 ```bash
-cp .env.example .env
-# 编辑 .env 填入真实 API_KEY 等（.env 已被 .gitignore 排除，切勿提交）
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install langgraph 'pymilvus[model]' FlagEmbedding pymongo minio aiofiles openai-agents faiss-cpu jinja2
+cp -n .env.example .env
 ```
 
-关键配置项：`BASE_URL`（模型服务）、`MODEL`（生成）、`EVAL_MODEL`（LLM-judge 评估模型，**与生成模型分离以避免自评偏差**）、`EMBEDDING_MODEL`、`RERANK_MODEL`。
+[环境变量模板](.env.example) 只覆盖部分配置。请对照 [Settings](config/settings.py) 补齐下表中的变量，已有的 `.env` 会保留。
 
-### 3.3 数据与向量库（不随仓库提供）
+<details>
+<summary><strong>展开查看配置清单</strong></summary>
 
-- `data/crawl/`：知识库 markdown 原文。**因版权原因不公开**，需自行爬取或自备同结构 markdown。
-- `chroma_kb/`：Chroma 向量库，**可再生**——备好 markdown 后跑入库流程自动生成，体积大不入库。
+| 模块 | 环境变量 |
+| --- | --- |
+| 生成与视觉模型 | `API_KEY`、`BASE_URL`、`MODEL`、`VISION_MODEL` |
+| 向量与精排模型 | `EMBEDDING_MODEL`、`EMBEDDING_DIM`、`RERANK_MODEL` |
+| Milvus | `MILVUS_URL`、`MILVUS_SUBJECT_NAME_COLLECTION`、`MILVUS_CHUNK_COLLECTION` |
+| MongoDB | `MONGODB_URL`、`MONGO_DB_NAME`、`MONGO_CHAT_COLLECTION` |
+| PDF 与图片 | `MINERU_API_KEY`、`MINERU_BASE_URL`、`MINIO_ENDPOINT`、`MINIO_ACCESS_KEY`、`MINIO_SECRET_KEY`、`MINIO_BUCKET_NAME`、`MINIO_SECURE` |
+| Web 与模型服务 | `AL_BAILIAN_API_KEY`、`AL_BAILIAN_BASE_URL`、`DASHSCOPE_API_KEY`、`DASHSCOPE_BASE_URL`、`DASHSCOPE_MODEL` |
+| 动态截断 | `MIN_TRUNCATE_LENGTH`、`MAX_TRUNCATE_LENGTH`、`TRUNCATE_RATIO`、`TRUNCATE_ABS` |
+| 爬虫与评测 | `KNOWLEDGE_BASE_URL`、`EVAL_MODEL` |
 
-### 3.4 跑一次检索
+当前向量化使用 BGE-M3，精排使用 FlagReranker。请使用对应加载器支持的模型名或本地路径，并核对 Milvus 集合维度。
 
-```python
-from services.retrial_service import RetrialService
-svc = RetrialService(use_diversity=False)   # 多样性已验证为负收益，默认关
-docs = svc.retrial("电脑经常死机")           # 命中返回 top3 Document，无答案返回 []
-```
+</details>
 
----
+> [!IMPORTANT]
+> [精排加载器](utils/rerank_utils.py) 还会读取 `RERANK_MODEL_DEVICES` 和 `RERANK_MODEL_USE_FP16`。当前 Settings 尚未声明这两个字段，仅在 `.env` 中添加它们仍可能导致精排初始化失败。
 
-## 4. 评测体系
+### 2. 导入文档
 
-### 4.1 数据集
-
-`retrieval_eval_ragas/datasets/retrieval_cases_150.json`：**150 题**，7 类（precise/synonym/symptom/detail/cross_document/hard/no_answer），3 级相关性标注，含 30 条无答案负例；难度维度覆盖单 chunk / 多 chunk / 多文档。
-
-### 4.2 跑评测
+将有权使用的 Markdown 或 PDF 放入 `data/`。先预览文件清单，再选一份文档验证入库。
 
 ```bash
-cd knowledge
-set -a && . ./.env && set +a && unset NO_PROXY no_proxy
-export PYTHONPATH=".:retrieval_eval_ragas"
-python -m pytest retrieval_eval_ragas/test_retrieval_eval.py -q
+python -m cli.import_cli --dry-run
+python -m cli.import_cli --limit 1
 ```
 
-环境变量开关：
+批量导入默认按 `file_title` 跳过已识别的同名文档。使用 `--dir` 指定目录，使用 `--type md` 或 `--type pdf` 限定格式。失败清单写入 `output/`。
+
+### 3. 启动与提问
+
+```bash
+python -m api.app
+```
+
+打开 [FastAPI 交互文档](http://localhost:8001/docs)，或在另一个终端调用接口。请把示例型号换成已导入的设备。
+
+```bash
+curl -X POST http://localhost:8001/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"H3C LA2608 怎么恢复出厂设置？"}'
+```
+
+| 接口 | 请求 | 返回 |
+| --- | --- | --- |
+| `POST /upload` | 表单文件字段 `file` | 上传状态、文件名、切片计数字段 |
+| `POST /query` | JSON 字段 `question` | 一次性返回 `question` 和 `answer` |
+
+当前 [HTTP 路由](api/router.py) 使用固定会话 ID，适合单人调试。多人使用前需隔离会话。上传接口的 `chunks_added` 目前固定为 1，实际切片数请以入库结果为准。
+
+## 代码导航
+
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 请求如何进入工作流 | [FastAPI 路由](api/router.py) → [请求与响应结构](schemas/schemas.py) |
+| 节点如何流转 | [入库编排](process/import_/main_graph.py) · [查询编排](process/retrial/main_graph.py) |
+| 各节点如何处理数据 | [入库服务](services/import_/) · [检索服务](services/retrial/) |
+| 模型如何调用 | [模型入口](model/model_provider.py) · [向量化](utils/embedding_utils.py) · [精排](utils/rerank_utils.py) |
+| 数据如何存取 | [Milvus](utils/milvus_utils.py) · [MongoDB](repositories/mongdb_store_repository.py) · [文件](repositories/file_repository.py) |
+| 如何追踪实验结果 | [评测集](retrieval_eval_ragas/datasets/retrieval_cases_150.json) · [指标实现](retrieval_eval_ragas/evaluators/retrieval_metrics.py) · [实验报告](retrieval_eval_ragas/reports/) |
+
+## 检索评测
+
+**以下为重构前 Chroma 管线的历史基线。** LangGraph + Milvus 版本尚未完成同口径的 150 题评测。
+
+[原始结果](retrieval_eval_ragas/reports/div_off.json) · [实验总结（AI 辅助整理）](retrieval_eval_ragas/检索评测总结报告%28ai根据实验结果生成，提供参考%29.md)
+
+评测集包含 **120 道有答案问题**和 **30 道无答案问题**，覆盖精确提问、同义改写、症状描述、细节查询、跨文档问题、困难问题和无答案问题。相关性采用三级标注。
+
+| 旧版检索指标 | 实测值 | 衡量内容 |
+| --- | ---: | --- |
+| Hit@3 | **1.0000** | 前三条中至少命中一个相关切片的比例 |
+| Recall@3 | **0.9189** | 标注的相关切片中有多少被找回 |
+| Precision@3 | 0.4556 | 返回切片中有多少与问题相关 |
+| MRR@3 | 0.9153 | 首条相关结果的位置 |
+| nDCG@3 | 0.8909 | 高相关结果是否排在前面 |
+| 文档 Recall@3 | 0.9653 | 按原始文档 ID 计算的召回率 |
+| 合并候选池 Recall | 0.9903 | 精排前两路候选的覆盖率 |
+| 无答案误召回率 | 0% | 旧版阈值 0.5 下的负例结果 |
+| 平均延迟 / P95 | 4.67 s / 6.58 s | 单次检索耗时 |
+
+旧版采用 Qwen3-Reranker-8B、固定 Top-3，关闭文档多样性约束。**Hit@3 为 1 只代表命中至少一条相关切片**，同一问题需要的其他切片仍可能遗漏。
+
+<details>
+<summary><strong>复现旧版评测</strong> · 命令、开关与指标</summary>
+
+[旧版评测脚本](retrieval_eval_ragas/test_retrieval_eval.py) 调用 `RetrialService`。复现前需要匹配标注 ID 的 Markdown 原文、Chroma 索引和旧版模型配置。
+
+```bash
+python -m pip install -r retrieval_eval_ragas/requirements-eval.txt
+PYTHONPATH=.:retrieval_eval_ragas EVAL_USE_DIVERSITY=0 EVAL_REPORT_NAME=baseline_local \
+  python -m pytest retrieval_eval_ragas/test_retrieval_eval.py -q
+```
 
 | 变量 | 作用 | 默认 |
 |---|---|---|
@@ -168,47 +203,42 @@ python -m pytest retrieval_eval_ragas/test_retrieval_eval.py -q
 | `EVAL_CASE_IDS` | 只跑指定 case（逗号分隔） | 全量 |
 | `EVAL_REPORT_NAME` | 报告文件名（防覆盖） | retrieval_report |
 
-### 4.3 指标
+检索使用 Ragas 的 ID 精确率和召回率，排序使用 Hit、MRR 和 nDCG。开启 LLM 评估会额外调用模型，分别检查上下文相关性、回答忠实度和回答相关性。建议用不同模型家族的 `EVAL_MODEL` 复核生成结果。
 
-- **检索（ID 级，无 LLM）**：ragas `IDBasedContextPrecision/Recall`，覆盖向量路/标题路/合并候选/最终 top3/文档级五层。
-- **排序（手写）**：hit@3 / mrr@3 / ndcg@3（ragas ID 指标不衡量排序位置）。
-- **生成（LLM-judge）**：ContextRelevance / Faithfulness / AnswerRelevancy，评估模型用 `EVAL_MODEL`（跨家族）与生成模型分离。
+</details>
 
+<details>
+<summary><strong>旧版消融实验</strong> · 哪些改动影响了检索质量？</summary>
 
----
+| 实验 | 观察 |
+| --- | --- |
+| 开启精排 | Hit@3 持平，nDCG 提升约 0.94%，延迟增加约 26.6%。无关文档得分明显降低。 |
+| 关闭文档多样性约束 | Hit@3 从 0.9833 升至 1.0000，召回率提高约 2.5 个百分点。 |
+| Top-2 扩至 Top-3 | 召回率提高约 7.7 个百分点，命中率提高约 3.3 个百分点，精确率下降约 15 个百分点。 |
+| 增加 BM25 | 150 题仅 1 题出现独有命中，最终指标未见增益。 |
+| 跨模型评估 | 上下文相关性和回答相关性的平均绝对差小于 0.03，忠实度为 0.26，需交叉复核。 |
 
-## 5. 重构方向： LangGraph 节点架构
+</details>
 
-> 下面是节点图，作为后续重构目标，**不是当前实现**。思路是把现有直线服务拆成职责单一的节点，用 `state` 在节点间传递数据。
+## 重构记录
 
-```mermaid
-flowchart TD
-    subgraph IMP["导入流程"]
-        direction TB
-        I0([START]) --> I1["node_entry<br/>文件类型判断"]
-        I1 -->|PDF| I2["node_pdf_to_md<br/>PDF → Markdown"]
-        I1 -->|MD| I3["node_md_img<br/>图片处理"]
-        I1 -->|其它| IE([END])
-        I2 --> I3
-        I3 --> I4["node_document_split<br/>文档切割"]
-        I4 --> I5["node_item_name_recognition<br/>主体识别"]
-        I5 --> I6["node_bge_embedding<br/>向量化"]
-        I6 --> I7["node_import_milvus<br/>向量入库"]
-        I7 --> IE
-    end
-```
+| 设计 | 早期版本 | 当前版本 |
+| --- | --- | --- |
+| 流程 | 单个服务串行调用 | LangGraph 入库图与查询图，各 7 个节点 |
+| 文档 | Markdown FAQ | PDF 与 Markdown、图片摘要、按标题切块 |
+| 索引 | Chroma 稠密向量 | Milvus 设备名称与文档切片双集合 |
+| 查询理解 | 单轮问题 | MongoDB 历史、指代消解、设备确认 |
+| 召回 | 向量检索与标题 Jaccard 匹配 | BGE-M3 混合检索、HyDE、Web |
+| 候选选择 | 按 ID 去重、固定 Top-3 | 库内 RRF、长文本压缩、动态 Top-K |
+| 工程支持 | 单文件导入、两级检索缓存 | 批量导入、请求限速、中间产物备份、Jinja2 模板 |
 
----
+### 后续验证
 
-## 6. 已知局限 / TODO
-
-- **拒答硬负例缺失**：no_answer 均为零词汇重叠的易负例，阈值 0.55 未在硬负例上校准。
-- **数据样本单调**：markdown由于结构清晰特点，检索难度无法覆盖多样性。(目前考虑追加pdf格式文档)
-- **检索和生成结构不够清晰**：考虑引入langgraph，对检索和生成进行更清晰的结构化处理。
+- [ ] 补齐节点单测和端到端测试，覆盖主体歧义、空召回和 Web 搜索失败。
+- [ ] 用统一文档 ID 复评 150 题，分别报告固定 Top-3 与动态 Top-K 的结果。
+- [ ] 增加与问题有词汇重叠、但无法回答问题的负例，重新校准拒答策略。
+- [ ] 检查低分区间的相对落差与绝对落差，校准动态截断参数。
 
 ---
 
-## 7. 声明
-
-- `data/crawl/` 的知识库原文版权归原站点所有，本仓库不提供；仅用于个人学习研究。
-- `.env` 含密钥，不入库。
+**数据与使用说明**　项目用于学习与研究。FAQ 原文和设备手册版权归原站点或厂商所有，仓库不分发原文。请自行准备授权资料，并将密钥、原始数据、索引和解析产物保留在本地。
