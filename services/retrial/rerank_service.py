@@ -12,22 +12,30 @@ from utils.rerank_utils import compute_token_number, compute_rerank_score
 
 def rerank_doc(state:QueryState)->QueryState:
     rewritten_query, fused_result, web_search_result = _validate_rewritten_query_fused_web(state)
-    fused_result.extend(web_search_result)
-    question_answer_pair = _create_question_answer_pair(fused_result,rewritten_query)
-    scores = compute_rerank_score(question_answer_pair)
-    for score,chunk in zip(scores,fused_result):
+    question_answer_pair_local = _create_question_answer_pair(fused_result,rewritten_query)
+    scores_local = compute_rerank_score(question_answer_pair_local)
+    for score,chunk in zip(scores_local,fused_result):
         chunk['score'] = score
     fused_result.sort(key=lambda x: x['score'], reverse=True)
     final_list = _dynamic_select_top(fused_result)
     state['reranked_docs'] = final_list
+    if web_search_result:
+        question_answer_pair_web = _create_question_answer_pair(web_search_result,rewritten_query)
+        scores_web = compute_rerank_score(question_answer_pair_web)
+        for score, chunk in zip(scores_web, web_search_result):
+            chunk['score'] = score
+        best_web = max(web_search_result,key=lambda x: x['score'])
+        if best_web['score'] > 0.7:
+            state['reranked_docs'] = final_list + [best_web]
     return state
 
 def _validate_rewritten_query_fused_web(state)->Tuple[str,list,list]:
     rewritten_query = state.get('rewrite_query')
     fused_result = state.get('rrf_fusion_result')
+    #web_query_result只用于返回结果，不强制要求
     web_search_result = state.get('web_query_result')
 
-    if not rewritten_query or not fused_result or not web_search_result:
+    if not rewritten_query or not fused_result:
         logging.error("Rewritten query, fused result, or web search result is missing")
         raise ValueError("Rewritten query, fused result, or web search result is missing")
 
@@ -62,7 +70,7 @@ def _dynamic_select_top(fused_result):
     truncate_abs = settings.TRUNCATE_ABS
 
     max_k = min(max_k, len(fused_result))
-    truncate_index = min_k
+    truncate_index = max_k
 
     if max_k > min_k:
         for index in range(min_k-1, max_k-1):

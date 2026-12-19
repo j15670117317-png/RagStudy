@@ -11,8 +11,8 @@ def node_embedding_query(state:QueryState)->QueryState:
 if __name__ == '__main__':
     state = create_test_state(
         session_id="test_search_embedding_001",
-        rewrite_query="HAK 180 烫金机怎么清洁外部设备?",
-        subject_names=["HAK180烫金机"],
+        rewrite_query="激光打印机卡纸了，应该怎么处理？",
+        subject_names=["激光打印机"],
     )
     result = node_embedding_query(state)
     print(result)

@@ -46,7 +46,7 @@ def _validate_data_and_path(state:ImportState)->tuple[Path,Path]:
         raise ValueError("PDF path is required")
 
     if not output_dir:
-        output_dir = Path(__file__).parents[2] / 'output'
+        output_dir = Path(__file__).parents[1] / 'md_files'
         logging.warning("Output path is null, using default output directory")
 
     pdf_path_obj:Path = Path(pdf_path)
@@ -121,11 +121,9 @@ def _upload_Pdf_and_parse(pdf_path_obj:Path)->str:
             raise RuntimeError('Error uploading PDF: status_code is {}'.format(status_code))
 
     exact_parse_result_url = f'{settings.MINERU_BASE_URL}/extract-results/batch/{batch_id}'
-    cur_time = time.time()
+    queued_at = time.time()
+    running_at = None
     while True:
-        if time.time() - cur_time  > 600:
-            logging.error('Get parse result timeout')
-            raise TimeoutError('Get parse result timeout')
         response = requests.get(url=exact_parse_result_url, headers=header)
         if response.status_code != 200:
             if 500<=response.status_code<600:
@@ -152,7 +150,13 @@ def _upload_Pdf_and_parse(pdf_path_obj:Path)->str:
         elif data_status == 'failed':
             logging.error(f'Get parse result failed：reason{data_dict.get('err_msg')}')
             raise RuntimeError(f'Get parse result failed：reason{data_dict.get('err_msg')}')
+        elif data_status == 'running':
+            running_at = running_at or time.time()
+            if time.time() - running_at > 2400:
+                raise TimeoutError('parse timeout')
         else:
+            if time.time() - queued_at > 900:
+                raise TimeoutError(f'queue timeout, state={data_status}')
             logging.warning('task is not done,will retry')
             time.sleep(5)
             continue

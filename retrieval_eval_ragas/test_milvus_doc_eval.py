@@ -1,183 +1,83 @@
-from __future__ import annotations
+"""单轮文档检索评测，不调用最终回答节点。
+
+新建一批时指定 EVAL_REPORT_NAME 和逗号分隔的 EVAL_CASE_IDS。
+续跑时用实际报告文件名（去掉 .json）和 EVAL_MODE=resume，自动恢复题目范围。
+EVAL_MODE=retry 只重试已执行但出错的题目。不要同时写入同一报告。
+分批合并用 python -m retrieval_eval_ragas.milvus_reports a.json b.json -o merged.json。
+"""
 import json
 import os
-import time
-import uuid
+from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 
-from pathlib import Path
-from process.retrial.main_graph import retrial_graph_app
 from process.retrial.state import init_retrial_state
-
-def unique_in_order(items):
-    return list(dict.fromkeys(str(x) for x in items))
-
-
-def id_precision_recall(retrieved_ids, reference_ids):
-    retrieved = unique_in_order(retrieved_ids)
-    reference = unique_in_order(reference_ids)
-    overlap = len(set(retrieved) & set(reference))
-    return {
-        "id_based_context_precision": overlap / len(retrieved) if retrieved and reference else None,
-        "id_based_context_recall": overlap / len(reference) if reference else None,
-    }
-
-
-def hit_rate_at_k(relevant_ids, retrieved_ids, k):
-    relevant = set(str(x) for x in relevant_ids)
-    if not relevant:
-        return None
-    return int(bool(relevant.intersection(unique_in_order(retrieved_ids)[:k])))
-
-
-def reciprocal_rank_at_k(relevant_ids, retrieved_ids, k):
-    relevant = set(str(x) for x in relevant_ids)
-    if not relevant:
-        return None
-    for rank, item in enumerate(unique_in_order(retrieved_ids)[:k], start=1):
-        if item in relevant:
-            return 1.0 / rank
-    return 0.0
-
-
-def mean_metric(rows, path):
-    values = []
-    for row in rows:
-        value = row
-        for key in path.split("."):
-            value = value[key]
-        if value is not None:
-            values.append(float(value))
-    return sum(values) / len(values) if values else None
-
-HERE = Path(__file__).resolve().parent
-DATASET_PATH = HERE / "datasets" / "retrieval_cases_150.json"
-REPORT_DIR = HERE / "reports"
+from retrieval_eval_ragas.milvus_metrics import evaluate_case
+from retrieval_eval_ragas.milvus_reports import (
+    DATASET_PATH, REPORT_DIR, Progress, fingerprint, load_report,
+)
 
 REPORT_NAME = os.environ.get("EVAL_REPORT_NAME", "milvus_doc_level")
+
+
+def select_cases(cases, case_ids):
+    ids = {c["query_id"] for c in cases}
+    if not cases or len(ids) != len(cases):
+        raise ValueError("评测集为空或 query_id 重复")
+    wanted = {x.strip() for x in case_ids.split(",") if x.strip()}
+    if case_ids and not wanted:
+        raise ValueError("EVAL_CASE_IDS 未包含有效题号")
+    if wanted - ids:
+        raise ValueError(f"未知 EVAL_CASE_IDS: {sorted(wanted - ids)}")
+    return [c for c in cases if not wanted or c["query_id"] in wanted]
+
+
+MODE = os.environ.get("EVAL_MODE", "new")
+if not REPORT_NAME or Path(REPORT_NAME).name != REPORT_NAME:
+    raise ValueError("EVAL_REPORT_NAME 必须为文件名，不能包含目录")
 REPORT_PATH = REPORT_DIR / f"{REPORT_NAME}.json"
-RUN_ID = uuid.uuid4().hex[:8]
-TOP_K = 3
-
-CASES = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-_case_ids = os.environ.get("EVAL_CASE_IDS", "").strip()
-if _case_ids:
-    _wanted = {x.strip() for x in _case_ids.split(",") if x.strip()}
-    CASES = [c for c in CASES if c["query_id"] in _wanted]
+ALL_CASES = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
+case_ids = os.environ.get("EVAL_CASE_IDS", "")
+if MODE in {"resume", "retry"} and not case_ids.strip():
+    case_ids = ",".join(load_report(REPORT_PATH)["selected_ids"])
+CASES = select_cases(ALL_CASES, case_ids)
 
 
-def doc_ids_from_chunks(chunks: list[dict]) -> list[str]:
-    doc_ids = []
-    for chunk in chunks:
-        file_title = chunk.get("file_title")
-        if not file_title:
-            continue
-        doc_ids.append(file_title.split("-", 1)[0])
-    return doc_ids
-
-
-def run_new_pipeline(case: dict) -> dict:
-    state = init_retrial_state(
-        user_query=case["query"],
-        session_id=f"eval_{RUN_ID}_{case['query_id']}",
-    )
-    t0 = time.perf_counter()
-    try:
-        final_state = retrial_graph_app.invoke(state)
-        error = None
-    except Exception as e:  # 单条失败不拖垮整轮，记入报告
-        final_state = state
-        error = f"{type(e).__name__}: {e}"
-    latency_ms = (time.perf_counter() - t0) * 1000
-
-    reranked = final_state.get("reranked_docs") or []
-    merged = final_state.get("rrf_fusion_result") or []
-    # 拒答路径：rewrite 节点预置 answer，检索未执行
-    rejected = bool(final_state.get("answer")) and not reranked
-    return {
-        "final_doc_ids": doc_ids_from_chunks(reranked),
-        "merged_doc_ids": doc_ids_from_chunks(merged),
-        "final_top_score": max((c.get("score", 0.0) for c in reranked), default=None),
-        "rejected": rejected,
-        "latency_ms": latency_ms,
-        "error": error,
-    }
+def isolate_history(patch, rewrite_module):
+    # 替换当前节点实际引用的单例，避免影响其他模块或评测外的用户会话。
+    patch.setattr(rewrite_module, "mongoDB", SimpleNamespace(
+        get_recent_chat_message=lambda *args, **kwargs: [],
+        save_chat_message=lambda *args, **kwargs: None,
+    ))
 
 
 @pytest.fixture(scope="module")
-def report_collector(request):
-    rows = []
+def evaluation():
+    if os.getenv("PYTEST_XDIST_WORKER"):
+        pytest.fail("逐题报告只支持单进程，请移除 -n 或使用 -n 0")
+    from config.settings import settings
+    from process.retrial.main_graph import retrial_graph_app
+    from services.retrial import query_rewrite_service
 
-    def finalize():
-        REPORT_DIR.mkdir(parents=True, exist_ok=True)
-        ok_rows = [r for r in rows if not r.get("error")]
-        summary = {
-            "total_executed_cases": len(rows),
-            "error_cases": sum(1 for r in rows if r.get("error")),
-            "document_id_recall@3": mean_metric(rows, "document.id_based_context_recall"),
-            "document_id_precision@3": mean_metric(rows, "document.id_based_context_precision"),
-            "document_hit_rate@3": mean_metric(rows, "document.hit_rate@3"),
-            "document_mrr@3": mean_metric(rows, "document.mrr@3"),
-            "merged_document_id_recall": mean_metric(rows, "merged.id_based_context_recall"),
-        }
-        latencies = sorted(r["latency_ms"] for r in ok_rows)
-        if latencies:
-            def _percentile(p):
-                k = (len(latencies) - 1) * p
-                lo, hi = int(k), min(int(k) + 1, len(latencies) - 1)
-                return latencies[lo] + (latencies[hi] - latencies[lo]) * (k - lo)
-            summary["latency_ms_mean"] = sum(latencies) / len(latencies)
-            summary["latency_ms_p50"] = _percentile(0.50)
-            summary["latency_ms_p95"] = _percentile(0.95)
-
-        no_answer_rows = [r for r in ok_rows if r.get("category") == "no_answer"]
-        if no_answer_rows:
-            # 新口径：主体未确认而拒答 = 正确；仍召回了文档 = 误召回
-            summary["no_answer_rejection_ratio"] = (
-                sum(1 for r in no_answer_rows if r["rejected"]) / len(no_answer_rows)
-            )
-            summary["no_answer_misretrieval_ratio"] = (
-                sum(1 for r in no_answer_rows if r["retrieved_document_ids"]) / len(no_answer_rows)
-            )
-
-        report = {
-            "experiment_id": f"milvus_doc_level_{RUN_ID}",
-            "pipeline": "retrial_graph_app (Milvus, document-level)",
-            "final_top_k": TOP_K,
-            "metric_caveat": "文档级口径；no_answer 用拒答判定而非 cosine 阈值；chunk 级指标不可与旧报告直接比",
-            "summary": summary,
-            "cases": rows,
-        }
-        REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"\n评测报告已写入：{REPORT_PATH}")
-
-    request.addfinalizer(finalize)
-    return rows
+    progress = Progress(REPORT_PATH, CASES, settings.MILVUS_CHUNK_COLLECTION,
+                        fingerprint(settings, ALL_CASES), MODE)
+    print(f"\n本次报告及续跑文件 {progress.path}")
+    with pytest.MonkeyPatch.context() as patch:
+        isolate_history(patch, query_rewrite_service)
+        yield retrial_graph_app, progress
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["query_id"] for c in CASES])
-def test_doc_level_case(case, report_collector):
-    trace = run_new_pipeline(case)
-
-    relevant_docs = case["relevant_document_ids"]
-    final_docs = trace["final_doc_ids"][:TOP_K]
-
-    doc_metrics = id_precision_recall(final_docs, relevant_docs)
-    doc_metrics["hit_rate@3"] = hit_rate_at_k(relevant_docs, final_docs, TOP_K)
-    doc_metrics["mrr@3"] = reciprocal_rank_at_k(relevant_docs, final_docs, TOP_K)
-
-    merged_metrics = id_precision_recall(trace["merged_doc_ids"], relevant_docs)
-
-    report_collector.append({
-        "query_id": case["query_id"],
-        "category": case.get("category"),
-        "query": case["query"],
-        "document": doc_metrics,
-        "merged": merged_metrics,
-        "rejected": trace["rejected"],
-        "final_top_score": trace["final_top_score"],
-        "latency_ms": trace["latency_ms"],
-        "error": trace["error"],
-        "retrieved_document_ids": trace["final_doc_ids"],
-        "missed_relevant_document_ids": sorted(set(relevant_docs) - set(final_docs)),
-    })
+def test_doc_level_case(case, evaluation):
+    graph, progress = evaluation
+    key = case["query_id"]
+    if not progress.should_run(key):
+        pytest.skip("本题无需重复执行")
+    state = init_retrial_state(
+        user_query=case["query"], session_id=f"eval_{progress.meta['experiment_id']}_{key}"
+    )
+    row = evaluate_case(case, graph, state)
+    progress.record(row)
+    if row["error"]:
+        pytest.fail(f"{key} {row['error']}", pytrace=False)

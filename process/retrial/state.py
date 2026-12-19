@@ -12,6 +12,7 @@ class QueryState(TypedDict):
     embedding_query_result: list
     hyde_query_result:list
     web_query_result:list
+    title_recall_result:list
 
     rrf_fusion_result:list
     reranked_docs:list
@@ -27,7 +28,8 @@ graph_default_state:QueryState={
     "answer":"",
     "web_query_result":[],
     "rrf_fusion_result":[],
-    "reranked_docs":[]
+    "reranked_docs":[],
+    "title_recall_result":[]
 }
 def create_test_state(**kwargs)->QueryState:
     """

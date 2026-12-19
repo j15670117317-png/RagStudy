@@ -36,3 +36,7 @@ logs/
 *.log
 retrieval_eval_ragas/reports/.llm_rerank_cache.json
 
+# ========== 评测报告(暂时不提交) ==========
+retrieval_eval_ragas/
+
+

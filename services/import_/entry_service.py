@@ -27,7 +27,11 @@ def resolve_input_file(state:ImportState)->ImportState:
         state['is_pdf_flag'] = False
         state['md_path'] = None
 
-    import_file_path_obj:Path = Path(file_path)
-    state['file_name'] = import_file_path_obj.stem
+    file_name = state.get("file_name")
+
+    if file_name:
+        state["file_name"] = Path(file_name).stem
+    else:
+        state["file_name"] = Path(file_path).stem
 
     return state

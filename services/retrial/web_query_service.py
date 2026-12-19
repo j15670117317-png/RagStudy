@@ -41,9 +41,14 @@ async def _web_search_bailian_mcp(rewritten_query):
         return result
 
 
-def web_query(state:QueryState)->QueryState:
+async def web_query(state:QueryState)->QueryState:
     rewritten_query = _validate_data_rewritten(state)
-    web_result = asyncio.run(_web_search_bailian_mcp(rewritten_query))
+    try:
+        web_result = await asyncio.wait_for(_web_search_bailian_mcp(rewritten_query), timeout=20)
+    except Exception as e:
+        logging.warning('web search failed or timed out, degrade to empty')
+        state['web_query_result'] = []
+        return state
     result_json = web_result.content[0].text
     result_dict = json.loads(result_json)
     #print(json.dumps(result_dict, ensure_ascii=False, indent=2))

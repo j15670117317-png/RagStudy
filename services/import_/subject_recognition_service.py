@@ -62,7 +62,7 @@ def _call_model_recognition(chunks:list[dict[str, Any]], file_title:str)->str:
     prompt = load_prompt("subject_recognition")
 
     chain = prompt | llm | StrOutputParser()
-    subject_name = chain.invoke({"context": context, "file_title": file_title})
+    subject_name = chain.invoke({"context": context, "file_title": file_title}).strip()
     #todo 兜底机制优化
     if not subject_name:
         subject_name = file_title
