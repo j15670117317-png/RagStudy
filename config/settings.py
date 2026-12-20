@@ -26,8 +26,15 @@ class Settings(BaseSettings):
 
     #Data directories configuration
     DATA_DIR: Path = PROJECT_ROOT / "data"
-    CRAWL_OUTPUT_DIR: Path = DATA_DIR / "crawl"
-    MD_FOLDER_PATH: Path = CRAWL_OUTPUT_DIR
+
+    CRAWL_DIR: Path = DATA_DIR / "crawl"
+    USER_GUIDE_DIR: Path = DATA_DIR / "UserGuide"
+
+    OUTPUT_DIR: Path = PROJECT_ROOT / "output"
+
+    CRAWL_PROCESS_DIR: Path = OUTPUT_DIR / "MD"
+    PDF_PROCESS_DIR: Path = OUTPUT_DIR / "PDF"
+
     # Text splitting configuration
     CHUNK_SIZE: int = 3000
     CHUNK_OVERLAP: int = 200

@@ -46,7 +46,7 @@ def _validate_data_and_path(state:ImportState)->tuple[Path,Path]:
         raise ValueError("PDF path is required")
 
     if not output_dir:
-        output_dir = Path(__file__).parents[1] / 'md_files'
+        output_dir = Path(__file__).parents[2] / 'output' /'default_pdf'
         logging.warning("Output path is null, using default output directory")
 
     pdf_path_obj:Path = Path(pdf_path)

@@ -41,7 +41,8 @@ class MarkDownUtils:
                 md_metadata.append({
                     "path": os.path.join(folder_path, filename),
                     "title": title,
-                    'document_id': document_id
+                    'document_id': document_id,
+                    'file_title':os.path.splitext(filename)[0]
                 })
         return md_metadata
 

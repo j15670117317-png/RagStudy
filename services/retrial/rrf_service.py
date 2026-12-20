@@ -4,18 +4,17 @@ from typing import Tuple
 from process.retrial.state import QueryState
 
 
-def _validate_recall_result(state)->Tuple[list, list]:
+def _validate_recall_result(state)->Tuple[list, list,list]:
     embedding_result = state.get('embedding_query_result')
     hyde_result = state.get('hyde_query_result')
-
+    title_result = state.get('title_recall_result')
     if not embedding_result:
         logging.error("Embedding result is empty")
-        raise ValueError("Embedding result is empty")
     if not hyde_result:
         logging.error("HyDE result is empty")
-        raise ValueError("HyDE result is empty")
-
-    return embedding_result, hyde_result
+    if not title_result:
+        logging.error("Title result is empty")
+    return embedding_result, hyde_result,title_result
 
 
 def _fuse(data_list,k=60,top=5):
@@ -39,8 +38,8 @@ def _fuse(data_list,k=60,top=5):
 
 
 def fuse_by_rrf(state:QueryState)->QueryState:
-    embedding_result, hyde_result = _validate_recall_result(state)
-    result_list:list = _fuse([(0.5,embedding_result), (0.5,hyde_result)])
+    embedding_result, hyde_result,title_result = _validate_recall_result(state)
+    result_list:list = _fuse([(1/3,embedding_result), (1/3,hyde_result), (1/3,title_result)])
     state['rrf_fusion_result'] = result_list
 
     return state

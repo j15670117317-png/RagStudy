@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 
+from config.settings import settings
 from process.import_.state import ImportState
 
 
@@ -16,11 +17,13 @@ def resolve_input_file(state:ImportState)->ImportState:
         state['md_path'] = file_path
         state['is_pdf_flag'] = False
         state['pdf_path'] = None
+        state['output_dir'] = settings.CRAWL_PROCESS_DIR
     elif file_path.lower().endswith('.pdf'):
         state['is_md_flag'] = False
         state['pdf_path'] = file_path
         state['is_pdf_flag'] = True
         state['md_path'] = None
+        state['output_dir'] = settings.PDF_PROCESS_DIR
     else:
         state['is_md_flag'] = False
         state['pdf_path'] = None
