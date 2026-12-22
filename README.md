@@ -28,7 +28,8 @@
     - 0001-如何使用U盘安装Windows.md 
     - 0395-Windows操作系统安装、改.md
     - windows可以识别为主体，但是windows有很多操作，在旧链路测试中，评测过标题召回可以召回大部分
-- [ ] 由于标题检索的引入，需要考虑是否会拉低对新版pdf数据的召回，但是由于mineru限流策略，暂时还未将全部pdf入库，暂时搁置。
+- [x] 完成 [PDF 手册 50 题对照实验](#检索评测)。开启标题召回后，命中题目不变，文档精确率下降 6.98 个百分点。
+
 ## 工作流
 
 ### 文档入库
@@ -56,7 +57,7 @@ flowchart TD
 
 ### 检索与回答
 
-查询图先判断设备是否明确。确认后，**改写问题检索、HyDE 检索和 Web 搜索**并行执行。下图展示各路数据如何进入最终答案。
+查询图先判断主体是否明确。确认后，**改写问题检索、HyDE 检索、Markdown 标题召回和 Web 搜索**并行执行。
 
 ```mermaid
 flowchart TD
@@ -67,9 +68,11 @@ flowchart TD
     D -->|是| P[并行召回]
     P --> V["改写问题检索"]
     P --> H["HyDE 假设文档检索"]
+    P --> T["Markdown 标题召回"]
     P --> W["Web 搜索"]
     V --> F["RRF · 融合库内候选"]
     H --> F
+    T --> F
     F --> K["统一精排 · 动态选取 Top-K"]
     W --> K
     K --> G["结合证据生成回答"]
@@ -78,7 +81,7 @@ flowchart TD
     classDef local fill:#EAF2FF,stroke:#658DC7,color:#183965
     classDef external fill:#FFF2D9,stroke:#BD8427,color:#74480D
     classDef result fill:#DDF5EE,stroke:#278670,color:#114F43
-    class V,H,F local
+    class V,H,T,F local
     class W,C external
     class K,G,O result
 ```
@@ -87,7 +90,8 @@ flowchart TD
 | --- | --- |
 | [混合检索](services/retrial/embedding_query_service.py) | 用 BGE-M3 同时表示语义和词项特征，在 Milvus 中检索相关切片。 |
 | [HyDE](services/retrial/hyde_query_service.py) | 先生成一段假设性回答，用它检索真实文档，补充与用户措辞不同的段落。 |
-| [RRF 融合](services/retrial/rrf_service.py) | 两路库内结果各占 0.5，按切片 ID 合并排名分数，取前 5 条。 |
+| [标题召回](services/retrial/title_recall_service.py) | 按字符和分词的 Jaccard 相似度筛选 50 篇 Markdown 文章，再按文件名限定 Milvus 混合检索范围。 |
+| [RRF 融合](services/retrial/rrf_service.py) | 三路库内结果等权融合，按切片 ID 合并排名分数，取前 5 条。 |
 | [动态精排](services/retrial/rerank_service.py) | 加入 Web 候选，问题与候选合计超过 512 tokens 时先压缩候选，再根据相邻分数的落差选择返回数量。 |
 
 [查询图](process/retrial/main_graph.py) · [QueryState](process/retrial/state.py) · [答案生成](services/retrial/answer_service.py) · [提示词模板](prompt/)
@@ -171,7 +175,36 @@ curl -X POST http://localhost:8001/query \
 
 ## 检索评测
 
-**以下为重构前 Chroma 管线的历史基线。** LangGraph + Milvus 版本尚未完成同口径的 150 题评测。
+### LangGraph + Milvus · 标题召回对照
+
+**开启标题召回后，Markdown FAQ 多命中 26 题，PDF 手册命中的题目保持不变。** 在 PDF 测试中，部分结果混入了操作相似、设备不同的 FAQ，Precision@3 下降了 6.98 个百分点。
+
+| 测试集 | 标题召回 | 命中题数 | Hit@3 | Recall@3 | Precision@3 | MRR@3 | 无答案误召回 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Markdown FAQ · 150 题 | 关闭 | 45/120 | 37.50% | 33.06% | 40.92% | 36.53% | 1/30 |
+| Markdown FAQ · 150 题 | 开启 | **71/120** | **59.17%** | **51.81%** | **51.91%** | **56.94%** | 1/30 |
+| PDF 手册 · 50 题 | 关闭 | 40/45 | 88.89% | 85.56% | **93.02%** | 88.89% | 5/5 |
+| PDF 手册 · 50 题 | 开启 | 40/45 | 88.89% | 85.56% | 86.05% | 88.89% | 5/5 |
+
+**为什么 PDF 命中率不变，精确率却下降？** 以 `pdf01` 为例，用户问如何将 Aolynk CB304n 恢复出厂设置。两组都把正确手册排在第一位，开启标题召回后还返回了一篇联想 A298t 手机恢复出厂设置的文章。该题的 Hit@3 仍为 1，Precision@3 从 1 降到 0.5。
+
+45 道有答案的 PDF 问题中，29 道在 RRF 候选里出现了 Markdown 文章，精排后仍有 7 道保留了这些文章，其中 6 道的精确率下降。剔除 Markdown 结果后，两组逐题返回的 PDF 文档及顺序完全一致。
+
+<details>
+<summary><strong>实验设置与指标口径</strong></summary>
+
+- **对照设置**　两组均保留主体识别、Embedding、HyDE 和 Web 搜索。关闭标题召回时，RRF 等权融合两路库内结果，开启时等权融合三路。两组都取前 5 个切片进入精排。PDF 两组各完成 50 题，均无执行异常。
+- **文档指标**　[评测脚本](retrieval_eval_ragas/milvus_metrics.py) 将精排后的本地结果按文档 ID 去重，取前 3 篇。Hit、Recall 和 MRR 统计所有有答案题。Precision 按实际返回篇数计算，仅纳入有本地结果的题目，FAQ 关闭和开启时分别为 101、96 题，PDF 两组各 43 题。命中手册不保证命中正确章节。
+- **无答案问题**　PDF 的 5 道负例涉及设备实时状态或个人记录。两组都召回了相关资料。评测在生成回答前结束，无法据此判断模型最终是否拒答。
+- **延迟**　PDF 关闭和开启标题召回时的平均检索耗时分别为 56.23 秒和 54.27 秒，包含改写、召回与精排，不含回答生成。单轮差异不足以证明加速。
+- **可比性**　FAQ 两次评测期间知识库有更新，无法将全部增益归因于标题召回。PDF 题集由 AI 辅助标注，已核对原文和入库证据，尚未逐题人工复核。
+- **本地报告**　FAQ 使用 `milvus_doc_full_v1.json` 和 `milvus_doc_full_v2.json`，PDF 使用 `milvus_pdf_50_no_title_v1.json` 和 `milvus_pdf_50_v1.json`，均位于 `retrieval_eval_ragas/reports/`。
+
+</details>
+
+### Chroma · 重构前的历史基线
+
+旧版主要按切片评分，与上表的文档级指标分开报告。
 
 [原始结果](retrieval_eval_ragas/reports/div_off.json) · [实验总结（AI 辅助整理）](retrieval_eval_ragas/检索评测总结报告%28ai根据实验结果生成，提供参考%29.md)
 
@@ -231,20 +264,14 @@ PYTHONPATH=.:retrieval_eval_ragas EVAL_USE_DIVERSITY=0 EVAL_REPORT_NAME=baseline
 
 | 设计 | 早期版本 | 当前版本 |
 | --- | --- | --- |
-| 流程 | 单个服务串行调用 | LangGraph 入库图与查询图，各 7 个节点 |
+| 流程 | 单个服务串行调用 | LangGraph 入库图 7 个节点，查询图 8 个节点 |
 | 文档 | Markdown FAQ | PDF 与 Markdown、图片摘要、按标题切块 |
 | 索引 | Chroma 稠密向量 | Milvus 设备名称与文档切片双集合 |
 | 查询理解 | 单轮问题 | MongoDB 历史、指代消解、设备确认 |
-| 召回 | 向量检索与标题 Jaccard 匹配 | BGE-M3 混合检索、HyDE、Web |
+| 召回 | 向量检索与标题 Jaccard 匹配 | BGE-M3 混合检索、HyDE、Markdown 标题召回、Web |
 | 候选选择 | 按 ID 去重、固定 Top-3 | 库内 RRF、长文本压缩、动态 Top-K |
 | 工程支持 | 单文件导入、两级检索缓存 | 批量导入、请求限速、中间产物备份、Jinja2 模板 |
 
-### 后续验证
-
-- [ ] 补齐节点单测和端到端测试，覆盖主体歧义、空召回和 Web 搜索失败。
-- [ ] 用统一文档 ID 复评 150 题，分别报告固定 Top-3 与动态 Top-K 的结果。
-- [ ] 增加与问题有词汇重叠、但无法回答问题的负例，重新校准拒答策略。
-- [ ] 检查低分区间的相对落差与绝对落差，校准动态截断参数。
 
 ---
 
