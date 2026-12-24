@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL")
 
     RERANK_MODEL: str = os.environ.get("RERANK_MODEL")
-    RERANK_MODEL_DEVICES: str = os.environ.get("RERANK_MODEL_DEVICES", "cpu")
+    RERANK_MODEL_DEVICES: str = os.environ.get("RERANK_MODEL_DEVICES", "mps")
     RERANK_MODEL_USE_FP16: bool = os.environ.get("RERANK_MODEL_USE_FP16", False)
 
 
