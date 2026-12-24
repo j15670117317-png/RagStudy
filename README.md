@@ -85,72 +85,6 @@ flowchart TD
 
 [查询图](process/retrial/main_graph.py) · [QueryState](process/retrial/state.py) · [答案生成](services/retrial/answer_service.py) · [提示词模板](prompt/)
 
-## 快速开始
-
-在仓库根目录执行以下命令。建议使用 Python 3.12，并准备可访问的 Milvus、MongoDB 和 MinIO 服务。
-
-### 1. 准备环境
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install langgraph 'pymilvus[model]' FlagEmbedding pymongo minio aiofiles openai-agents faiss-cpu jinja2
-cp -n .env.example .env
-```
-
-已有的 `.env` 会保留。请对照[环境变量模板](.env.example)和 [Settings](config/settings.py) 核对模型、服务地址与阈值。仅在本地 `.env` 中填写密钥和百炼 MCP 服务地址。
-
-<details>
-<summary><strong>展开查看配置清单</strong></summary>
-
-| 模块 | 环境变量 |
-| --- | --- |
-| 生成与视觉模型 | `API_KEY`、`BASE_URL`、`MODEL`、`VISION_MODEL` |
-| 向量与精排模型 | `EMBEDDING_MODEL`、`EMBEDDING_DIM`、`RERANK_MODEL`、`RERANK_MODEL_DEVICES`、`RERANK_MODEL_USE_FP16` |
-| Milvus | `MILVUS_URL`、`MILVUS_SUBJECT_NAME_COLLECTION`、`MILVUS_CHUNK_COLLECTION` |
-| MongoDB | `MONGODB_URL`、`MONGO_DB_NAME`、`MONGO_CHAT_COLLECTION` |
-| PDF 与图片 | `MINERU_API_KEY`、`MINERU_BASE_URL`、`MINIO_ENDPOINT`、`MINIO_ACCESS_KEY`、`MINIO_SECRET_KEY`、`MINIO_BUCKET_NAME`、`MINIO_SECURE` |
-| Web 与模型服务 | `AL_BAILIAN_API_KEY`、`AL_BAILIAN_BASE_URL`、`DASHSCOPE_API_KEY`、`DASHSCOPE_BASE_URL`、`DASHSCOPE_MODEL` |
-| 动态截断 | `MIN_TRUNCATE_LENGTH`、`MAX_TRUNCATE_LENGTH`、`TRUNCATE_RATIO`、`TRUNCATE_ABS` |
-| 爬虫与评测 | `KNOWLEDGE_BASE_URL`、`EVAL_MODEL` |
-
-当前向量化使用 BGE-M3，精排使用 FlagReranker。请使用对应加载器支持的模型名或本地路径，并核对 Milvus 集合维度。
-
-</details>
-
-### 2. 导入文档
-
-将有权使用的 Markdown 或 PDF 放入 `data/`。先预览文件清单，再选一份文档验证入库。
-
-```bash
-python -m cli.import_cli --dry-run
-python -m cli.import_cli --limit 1
-```
-
-批量导入默认按 `file_title` 跳过已识别的同名文档。使用 `--dir` 指定目录，使用 `--type md` 或 `--type pdf` 限定格式。失败清单写入 `output/`。
-
-### 3. 启动与提问
-
-```bash
-python -m api.app
-```
-
-打开 [FastAPI 交互文档](http://localhost:8001/docs)，或在另一个终端调用接口。请把示例型号换成已导入的设备。
-
-```bash
-curl -X POST http://localhost:8001/query \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"H3C LA2608 怎么恢复出厂设置？"}'
-```
-
-| 接口 | 请求 | 返回 |
-| --- | --- | --- |
-| `POST /upload` | 表单文件字段 `file` | 上传状态、文件名、切片计数字段 |
-| `POST /query` | JSON 字段 `question` | 一次性返回 `question` 和 `answer` |
-
-当前 [HTTP 路由](api/router.py) 使用固定会话 ID，适合单人调试。多人使用前需隔离会话。上传接口的 `chunks_added` 目前固定为 1，实际切片数请以入库结果为准。
-
 ## 代码导航
 
 | 想了解什么 | 从这里开始 |
@@ -197,23 +131,23 @@ curl -X POST http://localhost:8001/query \
     但是标题召回相对于主题识别更加宽松，因此会降低pdf手册的准确率，但好在没有影响pdf手册召回率。
 ### Chroma · 重构前的历史基线
 
-旧版主要按切片评分，与上表的文档级指标分开报告。
+#### 旧版主要按切片评分，与上表的文档级指标分开报告。
 
 [原始结果](retrieval_eval_ragas/reports/div_off.json) · [实验总结（AI 辅助整理）](retrieval_eval_ragas/检索评测总结报告%28ai根据实验结果生成，提供参考%29.md)
 
 评测集包含 **120 道有答案问题**和 **30 道无答案问题**，覆盖精确提问、同义改写、症状描述、细节查询、跨文档问题、困难问题和无答案问题。相关性采用三级标注。
 
-| 旧版检索指标 | 实测值 | 衡量内容 |
-| --- | ---: | --- |
-| Hit@3 | **1.0000** | 前三条中至少命中一个相关切片的比例 |
-| Recall@3 | **0.9189** | 标注的相关切片中有多少被找回 |
-| Precision@3 | 0.4556 | 返回切片中有多少与问题相关 |
-| MRR@3 | 0.9153 | 首条相关结果的位置 |
-| nDCG@3 | 0.8909 | 高相关结果是否排在前面 |
-| 文档 Recall@3 | 0.9653 | 按原始文档 ID 计算的召回率 |
-| 合并候选池 Recall | 0.9903 | 精排前两路候选的覆盖率 |
-| 无答案误召回率 | 0% | 旧版阈值 0.5 下的负例结果 |
-| 平均延迟 / P95 | 4.67 s / 6.58 s | 单次检索耗时 |
+| 旧版检索指标           | 实测值 | 衡量内容 |
+|------------------| ---: | --- |
+| chunkHit@3       | **1.0000** | 前三条中至少命中一个相关切片的比例 |
+| chunkRecall@3    | **0.9189** | 标注的相关切片中有多少被找回 |
+| chunkPrecision@3 | 0.4556 | 返回切片中有多少与问题相关 |
+| chunkMRR@3       | 0.9153 | 首条相关结果的位置 |
+| chunknDCG@3      | 0.8909 | 高相关结果是否排在前面 |
+| 文档 Recall@3      | 0.9653 | 按原始文档 ID 计算的召回率 |
+| 合并候选池 Recall     | 0.9903 | 精排前两路候选的覆盖率 |
+| 无答案误召回率          | 0% | 旧版阈值 0.5 下的负例结果 |
+| 平均延迟 / P95       | 4.67 s / 6.58 s | 单次检索耗时 |
 
 旧版采用 Qwen3-Reranker-8B、固定 Top-3，关闭文档多样性约束。**Hit@3 为 1 只代表命中至少一条相关切片**，同一问题需要的其他切片仍可能遗漏。
 
